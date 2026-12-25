@@ -1,0 +1,28 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo sysctl -w vm.max_map_count=262144
+      - run: docker compose build lab
+      - name: Unit tests
+        run: docker compose run --rm --no-deps -w /lab --entrypoint python lab -m unittest test_lab
+      - name: Start the SIEM
+        run: |
+          docker compose run --rm lab setup
+          docker compose up -d
+          for _ in $(seq 60); do curl -ksf -o /dev/null https://127.0.0.1:8443/app/login && exit 0; sleep 5; done
+          docker compose logs --tail 50; exit 1
+      - name: Attack the VAPT target
+        run: curl -s -o /dev/null "http://127.0.0.1:3000/rest/products/search?q=x%27))%20UNION%20SELECT%201,2,3,4,5,6,7,8,9--"
+      - name: Every case of a shift must raise its alerts, and nothing else
+        run: |
+          docker compose run --rm lab shift 1
+          sleep 20
+          docker compose run --rm lab verify 1
+          docker compose run --rm lab sources

@@ -1,0 +1,148 @@
+<!-- Detection rules for the lab's own log sources. Level 7 and above lands in the analyst queue.
+     SSH and web attacks are covered by rules that ship with Wazuh. -->
+<group name="lab,">
+  <rule id="100200" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="lab_source" type="pcre2">.+</field>
+    <description>Lab event</description>
+  </rule>
+
+  <!-- Endpoint -->
+  <rule id="100210" level="3">
+    <if_sid>100200</if_sid>
+    <field name="lab_source">^edr$</field>
+    <description>EDR event on $(host)</description>
+  </rule>
+  <rule id="100211" level="10">
+    <if_sid>100210</if_sid>
+    <field name="command" type="pcre2">(?i)powershell.*\s-e(nc|ncodedcommand)?\s</field>
+    <description>Encoded PowerShell on $(host), started by $(parent)</description>
+    <mitre><id>T1059.001</id></mitre>
+  </rule>
+  <rule id="100212" level="12">
+    <if_sid>100210</if_sid>
+    <field name="command" type="pcre2">(?i)vssadmin.*delete\s+shadows</field>
+    <description>Shadow copies deleted on $(host) by $(account)</description>
+    <mitre><id>T1490</id></mitre>
+  </rule>
+  <rule id="100213" level="10">
+    <if_sid>100210</if_sid>
+    <field name="act">^malware_detected$</field>
+    <description>Malware detected on $(host): $(threat), $(outcome)</description>
+    <mitre><id>T1204.002</id></mitre>
+  </rule>
+
+  <!-- DNS: the domain is looked up in etc/lists/lab-bad-domains -->
+  <rule id="100220" level="0">
+    <if_sid>100200</if_sid>
+    <field name="lab_source">^dns$</field>
+    <description>DNS query</description>
+  </rule>
+  <rule id="100221" level="8">
+    <if_sid>100220</if_sid>
+    <list field="query" lookup="match_key">etc/lists/lab-bad-domains</list>
+    <description>$(host) looked up known bad domain $(query)</description>
+    <mitre><id>T1071.004</id></mitre>
+  </rule>
+
+  <!-- VPN -->
+  <rule id="100230" level="3">
+    <if_sid>100200</if_sid>
+    <field name="lab_source">^vpn$</field>
+    <description>VPN $(act) for $(account) from $(country)</description>
+  </rule>
+  <rule id="100231" level="9">
+    <if_sid>100230</if_sid>
+    <field name="risk">^impossible_travel$</field>
+    <description>Impossible travel: $(account) logged in from $(country) after $(previous_country)</description>
+    <mitre><id>T1078</id></mitre>
+  </rule>
+  <rule id="100232" level="4">
+    <if_sid>100230</if_sid>
+    <field name="act">^mfa_denied$</field>
+    <description>MFA prompt denied by $(account)</description>
+  </rule>
+  <rule id="100233" level="10" frequency="4" timeframe="120">
+    <if_matched_sid>100232</if_matched_sid>
+    <same_field>account</same_field>
+    <description>Repeated MFA prompts denied by $(account): possible MFA fatigue</description>
+    <mitre><id>T1621</id></mitre>
+  </rule>
+
+  <!-- Windows and directory -->
+  <rule id="100240" level="3">
+    <if_sid>100200</if_sid>
+    <field name="lab_source">^windows$</field>
+    <description>Windows event $(event_id) on $(host)</description>
+  </rule>
+  <rule id="100241" level="9">
+    <if_sid>100240</if_sid>
+    <field name="event_id">^4732$</field>
+    <description>$(target_account) added to Administrators on $(host) by $(account)</description>
+    <mitre><id>T1098</id></mitre>
+  </rule>
+
+  <!-- Mail gateway -->
+  <rule id="100260" level="0">
+    <if_sid>100200</if_sid>
+    <field name="lab_source">^mail$</field>
+    <description>Mail event</description>
+  </rule>
+  <rule id="100261" level="8">
+    <if_sid>100260</if_sid>
+    <field name="act">^phishing_delivered$</field>
+    <description>Suspected phishing mail delivered to $(account) on $(host): $(subject)</description>
+    <mitre><id>T1566.002</id></mitre>
+  </rule>
+
+  <!-- Firewall and IDS -->
+  <rule id="100270" level="0">
+    <if_sid>100200</if_sid>
+    <field name="lab_source">^firewall$</field>
+    <description>Firewall event</description>
+  </rule>
+  <rule id="100271" level="3">
+    <if_sid>100270</if_sid>
+    <field name="act">^deny$</field>
+    <description>Firewall denied $(src_ip) to $(host) port $(dst_port)</description>
+  </rule>
+  <rule id="100272" level="8" frequency="8" timeframe="120">
+    <if_matched_sid>100271</if_matched_sid>
+    <same_field>src_ip</same_field>
+    <description>Port scan of $(host) from $(src_ip)</description>
+    <mitre><id>T1046</id></mitre>
+  </rule>
+  <rule id="100280" level="10">
+    <if_sid>100200</if_sid>
+    <field name="lab_source">^ids$</field>
+    <description>IDS on $(host): $(signature) from $(src_ip)</description>
+    <mitre><id>T1210</id></mitre>
+  </rule>
+
+  <!-- VAPT target. The shipped rule 31106 rates a successful web attack 6, below the queue. -->
+  <rule id="100290" level="12">
+    <if_sid>31106</if_sid>
+    <url type="pcre2">(?i)union(%20|\+|\s)+(all(%20|\+|\s)+)?select</url>
+    <description>SQL injection with UNION SELECT returned 200: data may have been read</description>
+    <mitre><id>T1190</id></mitre>
+  </rule>
+
+  <!-- Web application firewall -->
+  <rule id="100250" level="0">
+    <if_sid>100200</if_sid>
+    <field name="lab_source">^waf$</field>
+    <description>Web request</description>
+  </rule>
+  <rule id="100251" level="5">
+    <if_sid>100250</if_sid>
+    <field name="signature">^sql_injection$</field>
+    <description>SQL injection attempt on $(host) from $(src_ip), $(act)</description>
+    <mitre><id>T1190</id></mitre>
+  </rule>
+  <rule id="100252" level="10" frequency="5" timeframe="120">
+    <if_matched_sid>100251</if_matched_sid>
+    <same_field>src_ip</same_field>
+    <description>Repeated SQL injection on $(host) from $(src_ip)</description>
+    <mitre><id>T1190</id></mitre>
+  </rule>
+</group>
