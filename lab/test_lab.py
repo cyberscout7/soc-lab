@@ -4,7 +4,10 @@ import os
 import re
 import tempfile
 import unittest
+import urllib.error
+from unittest import mock
 
+import benchmark
 import cef
 import evidence
 import replay
@@ -86,6 +89,22 @@ MADE_UP = {
     "rundll32_script": process(SYSTEM32 + "rundll32.exe", "rundll32 javascript:x"),
     "shadow_copies_deleted": process(SYSTEM32 + "vssadmin.exe", "vssadmin delete shadows /all /quiet"),
 }
+
+
+class DownloadTest(unittest.TestCase):
+    def test_retries_when_the_server_is_busy(self):
+        calls = []
+
+        def busy_twice(url, path):
+            calls.append(url)
+            if len(calls) < 3:
+                raise urllib.error.HTTPError(url, 503, "busy", {}, None)
+            open(path, "w").close()
+
+        with tempfile.TemporaryDirectory() as folder, mock.patch("urllib.request.urlretrieve", busy_twice), mock.patch("time.sleep"):
+            benchmark.fetch("https://a.example/x", f"{folder}/x")
+            self.assertEqual(os.listdir(folder), ["x"])
+        self.assertEqual(len(calls), 3)
 
 
 class RuleTest(unittest.TestCase):

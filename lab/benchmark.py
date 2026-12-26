@@ -16,6 +16,7 @@ import os
 import subprocess
 import sys
 import tarfile
+import time
 import urllib.request
 import zipfile
 from concurrent.futures import ProcessPoolExecutor
@@ -63,11 +64,24 @@ def recordings(part):
     return sorted(p for p in (DATA / "attacks/datasets/atomic/windows").glob("*/host/*") if in_half(p.name, part))
 
 
+def fetch(url, path, tries=5):
+    """Download, and try again if the server is busy. A partial file never takes the final name."""
+    part = Path(f"{path}.part")
+    for attempt in range(1, tries + 1):
+        try:
+            urllib.request.urlretrieve(url, part)
+            return part.replace(path)
+        except OSError as error:                    # includes every URL and HTTP error
+            if attempt == tries or getattr(error, "code", 500) in (403, 404):
+                raise SystemExit(f"Could not download {url}: {error}")
+            time.sleep(3 * attempt)
+
+
 def normal_log(part):
     name, digest = NORMAL[part]
     path = DATA / name
     if not path.exists():
-        urllib.request.urlretrieve(BASE + name, path)
+        fetch(BASE + name, path)
     if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
         raise SystemExit(f"{path} is not the expected file; delete it and try again")
     return path

@@ -2,7 +2,6 @@
 import json
 import time
 import urllib.parse
-import urllib.request
 from pathlib import Path
 
 import benchmark
@@ -43,7 +42,7 @@ def hunt(name):
     if name not in HUNTS:
         raise SystemExit("usage: replay NAME, where NAME is one of: " + ", ".join(HUNTS))
     path = Path("/tmp") / HUNTS[name].rsplit("/", 1)[-1]
-    urllib.request.urlretrieve(URL + urllib.parse.quote(HUNTS[name]), path)
+    benchmark.fetch(URL + urllib.parse.quote(HUNTS[name]), path)
     wanted = {(c, i) for r in sigma.load() for c, ids in r.events for i in ids or ()} - {("Sysmon", 12)}
     quiet = {"4656", "4658", "4663", "4690", "4703", "5156", "5158", "5447"}          # bulk that would bury the rest
     events = [e for e in map(benchmark.flat, benchmark.lines(path, [0])) if e and
