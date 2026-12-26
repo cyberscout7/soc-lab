@@ -1,0 +1,25 @@
+title: Service manager opened over the network by a user
+id: b997d0d7-f6ac-54ed-9eb6-b43a14650a3d
+status: experimental
+description: How PsExec-style tools start. Low severity alone.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.lateral_movement
+- attack.t1021.002
+- attack.t1569.002
+logsource:
+  product: windows
+  service: security
+detection:
+  event:
+    EventID: 5145
+    RelativeTargetName: svcctl
+  machine:
+    SubjectUserName|endswith: $
+  condition: event and not machine
+falsepositives:
+- Remote administration
+level: low
+custom:
+  wazuh_id: 102260

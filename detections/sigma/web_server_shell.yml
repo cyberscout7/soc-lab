@@ -1,0 +1,36 @@
+title: Web server started a shell
+id: 8fcd3ee1-c561-570e-a809-8d127be1daef
+status: experimental
+description: 'Usually a web shell: the attacker runs commands through the site.'
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.persistence
+- attack.t1505.003
+- attack.t1190
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  parent:
+    ParentImage|endswith:
+    - \w3wp.exe
+    - \httpd.exe
+    - \nginx.exe
+    - \php-cgi.exe
+    - \tomcat9.exe
+    - \sqlservr.exe
+  shell:
+    Image|endswith:
+    - \powershell.exe
+    - \pwsh.exe
+    - \cmd.exe
+    - \whoami.exe
+    - \net.exe
+    - \certutil.exe
+  condition: parent and shell
+falsepositives:
+- Web applications that call scripts
+level: critical
+custom:
+  wazuh_id: 101900

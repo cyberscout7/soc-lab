@@ -1,0 +1,38 @@
+title: Shadow copies or backups deleted
+id: 4bab2215-1a94-5423-bfcc-58651652bac8
+status: experimental
+description: Ransomware does this so that files cannot be restored.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.impact
+- attack.t1490
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  vss:
+    CommandLine|contains|all:
+    - vssadmin
+    - delete
+    - shadows
+  wmi:
+    CommandLine|contains|all:
+    - shadowcopy
+    - delete
+  boot:
+    CommandLine|contains|all:
+    - bcdedit
+    - recoveryenabled
+    - 'no'
+  catalog:
+    CommandLine|contains|all:
+    - wbadmin
+    - delete
+    - catalog
+  condition: vss or wmi or boot or catalog
+falsepositives:
+- Backup software
+level: critical
+custom:
+  wazuh_id: 101940

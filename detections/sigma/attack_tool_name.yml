@@ -19,6 +19,7 @@ detection:
     - rubeus
     - dumpert
     - purplesharp
+    - sharpview
     - sharphound
     - bloodhound
     - seatbelt

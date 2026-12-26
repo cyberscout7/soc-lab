@@ -1,0 +1,31 @@
+title: Script or program placed in a Startup folder
+id: e0caf1b1-8e7d-512b-8e3c-61aa93982c88
+status: experimental
+description: Runs at every login.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.persistence
+- attack.t1547.001
+logsource:
+  product: windows
+  category: file_event
+detection:
+  place:
+    TargetFilename|contains: \Start Menu\Programs\Startup\
+  type:
+    TargetFilename|endswith:
+    - .bat
+    - .cmd
+    - .vbs
+    - .js
+    - .ps1
+    - .exe
+    - .hta
+    - .lnk
+  condition: place and type
+falsepositives:
+- Software installers
+level: medium
+custom:
+  wazuh_id: 102120

@@ -1,0 +1,28 @@
+title: Registry change that bypasses User Account Control
+id: 2f21f648-3086-5dd9-9157-730b10c852d9
+status: experimental
+description: Tricks a trusted program into starting the attacker's.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.privilege_escalation
+- attack.t1548.002
+logsource:
+  product: windows
+  category: registry_event
+detection:
+  key:
+    TargetObject|contains:
+    - \ms-settings\shell\open\command
+    - \mscfile\shell\open\command
+    - \exefile\shell\runas\command
+    - \Folder\shell\open\command
+    - \Environment\windir
+  set:
+    EventType: SetValue
+  condition: key and set
+falsepositives:
+- None known
+level: high
+custom:
+  wazuh_id: 102060

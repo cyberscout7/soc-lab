@@ -1,0 +1,23 @@
+title: Logon script set in the registry
+id: 49f07971-acc9-58e5-8265-43af6c262b31
+status: experimental
+description: Runs at every login of that user.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.persistence
+- attack.t1037.001
+logsource:
+  product: windows
+  category: registry_event
+detection:
+  key:
+    TargetObject|endswith: \Environment\UserInitMprLogonScript
+  set:
+    EventType: SetValue
+  condition: key and set
+falsepositives:
+- None known
+level: high
+custom:
+  wazuh_id: 102000

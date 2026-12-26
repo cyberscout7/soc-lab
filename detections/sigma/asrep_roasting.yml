@@ -1,0 +1,24 @@
+title: Login ticket given without proof of the password
+id: 58d7bb47-5388-5dd4-acd3-0ccc02d61e2c
+status: experimental
+description: An account set this way can have its password cracked offline.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.credential_access
+- attack.t1558.004
+logsource:
+  product: windows
+  service: security
+detection:
+  event:
+    EventID: 4768
+    PreAuthType: '0'
+  ok:
+    Status: '0x0'
+  condition: event and ok
+falsepositives:
+- Accounts that are misconfigured
+level: high
+custom:
+  wazuh_id: 102220

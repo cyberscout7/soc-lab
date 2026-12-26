@@ -1,0 +1,26 @@
+title: regsvr32 loaded a remote script
+id: 8d53bc31-b3c6-5b0d-a569-ffcb819fa914
+status: experimental
+description: 'Known as Squiblydoo: runs a script under a trusted Microsoft name.'
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.defense_evasion
+- attack.t1218.010
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  tool:
+    Image|endswith: \regsvr32.exe
+  script:
+    CommandLine|contains:
+    - scrobj
+    - /i:http
+    - .sct
+  condition: tool and script
+falsepositives:
+- None known
+level: high
+custom:
+  wazuh_id: 101820

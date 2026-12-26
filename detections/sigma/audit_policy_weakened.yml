@@ -1,0 +1,26 @@
+title: Audit policy cleared or switched off
+id: 9cbf1a56-bb66-5b16-a520-c4e8cf63dd3a
+status: experimental
+description: Windows stops recording what the attacker does.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.defense_evasion
+- attack.t1562.002
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  tool:
+    Image|endswith: \auditpol.exe
+  change:
+    CommandLine|contains:
+    - /clear
+    - /remove
+    - disable
+  condition: tool and change
+falsepositives:
+- Administrators
+level: high
+custom:
+  wazuh_id: 101860

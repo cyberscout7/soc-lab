@@ -1,0 +1,30 @@
+title: Microsoft Defender switched off or given an exclusion
+id: d51f172c-1d15-5b80-8071-9722f8acc8b4
+status: experimental
+description: Clears the way for malware.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.defense_evasion
+- attack.t1562.001
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  change:
+    CommandLine|contains:
+    - DisableRealtimeMonitoring
+    - DisableBehaviorMonitoring
+    - DisableIOAVProtection
+    - Add-MpPreference
+    - DisableAntiSpyware
+  stop:
+    CommandLine|contains|all:
+    - stop
+    - WinDefend
+  condition: change or stop
+falsepositives:
+- Software that adds its own exclusion
+level: high
+custom:
+  wazuh_id: 101880

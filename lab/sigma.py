@@ -19,6 +19,7 @@ SOURCES = {
     "create_remote_thread": [("Sysmon", (8,))],
     "process_access": [("Sysmon", (10,))],
     "registry_event": [("Sysmon", (12, 13, 14))],
+    "file_event": [("Sysmon", (11,))],
     "wmi_event": [("Sysmon", (19, 20, 21))],
     "ps_module": [("PowerShell", (4103,))],
     "ps_script": [("PowerShell", (4104,))],

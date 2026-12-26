@@ -1,0 +1,30 @@
+title: Help file started a shell
+id: 2192e51f-4487-5b6b-88a9-66bf1788f554
+status: experimental
+description: A .chm help file can hold a script.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.defense_evasion
+- attack.t1218.001
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  parent:
+    ParentImage|endswith: \hh.exe
+  shell:
+    Image|endswith:
+    - \powershell.exe
+    - \pwsh.exe
+    - \cmd.exe
+    - \mshta.exe
+    - \wscript.exe
+    - \cscript.exe
+    - \rundll32.exe
+  condition: parent and shell
+falsepositives:
+- None known
+level: high
+custom:
+  wazuh_id: 101800

@@ -1,0 +1,25 @@
+title: Remote Desktop switched on in the registry
+id: 3cb78b13-7280-5b47-b91d-0a8803f0368f
+status: experimental
+description: Gives the attacker a screen.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.lateral_movement
+- attack.t1021.001
+- attack.t1112
+logsource:
+  product: windows
+  category: registry_event
+detection:
+  key:
+    TargetObject|endswith: \Terminal Server\fDenyTSConnections
+    Details:
+    - '0'
+    - DWORD (0x00000000)
+  condition: key
+falsepositives:
+- Administrators
+level: medium
+custom:
+  wazuh_id: 102040

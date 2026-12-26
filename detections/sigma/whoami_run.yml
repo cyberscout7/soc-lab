@@ -1,0 +1,21 @@
+title: whoami was run
+id: 85915a64-8466-5472-8b6a-5930056eb1d7
+status: experimental
+description: Attackers check which account they have. Low severity alone.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.discovery
+- attack.t1033
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  tool:
+    Image|endswith: \whoami.exe
+  condition: tool
+falsepositives:
+- Administrators and support scripts
+level: low
+custom:
+  wazuh_id: 101960

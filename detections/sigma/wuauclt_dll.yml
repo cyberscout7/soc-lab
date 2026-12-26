@@ -1,0 +1,28 @@
+title: Windows Update client loaded a foreign library
+id: c0886c74-c820-50ed-8eee-a7ce58cbe801
+status: experimental
+description: Runs code under a trusted Microsoft name.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.defense_evasion
+- attack.t1218
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  tool:
+    CommandLine|contains|all:
+    - wuauclt
+    - /UpdateDeploymentProvider
+  place:
+    CommandLine|contains:
+    - \ProgramData\
+    - \Users\
+    - \Temp\
+  condition: tool and place
+falsepositives:
+- None known
+level: high
+custom:
+  wazuh_id: 101780

@@ -1,0 +1,37 @@
+title: Scheduled task created or changed to run a shell
+id: 60f19461-f088-585e-876f-1bd04281cb2c
+status: experimental
+description: Seen in the task itself, however it was made.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.persistence
+- attack.t1053.005
+logsource:
+  product: windows
+  service: security
+detection:
+  made:
+    EventID: 4698
+    TaskContent|contains:
+    - powershell
+    - cmd.exe
+    - mshta
+    - wscript
+    - cscript
+    - rundll32
+  changed:
+    EventID: 4702
+    TaskContentNew|contains:
+    - powershell
+    - cmd.exe
+    - mshta
+    - wscript
+    - cscript
+  condition: made or changed
+falsepositives:
+- Administrators
+- Windows Update
+level: medium
+custom:
+  wazuh_id: 102140

@@ -1,0 +1,23 @@
+title: Program outside the Windows store used the microphone
+id: 6345ac9f-2e42-5a03-8c47-a81ffdd3b6dc
+status: experimental
+description: Possible spying. Check which program.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.collection
+- attack.t1123
+logsource:
+  product: windows
+  category: registry_event
+detection:
+  key:
+    TargetObject|contains|all:
+    - \ConsentStore\microphone\NonPackaged
+    - LastUsedTimeStart
+  condition: key
+falsepositives:
+- Calls in a browser or meeting program
+level: low
+custom:
+  wazuh_id: 102100

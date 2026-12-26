@@ -1,0 +1,21 @@
+title: User account created
+id: d4c10a4e-d01a-5c53-8eca-adb9ddaf35ab
+status: experimental
+description: Check it against the approved changes.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.persistence
+- attack.t1136.001
+logsource:
+  product: windows
+  service: security
+detection:
+  event:
+    EventID: 4720
+  condition: event
+falsepositives:
+- Human resources process
+level: medium
+custom:
+  wazuh_id: 102160

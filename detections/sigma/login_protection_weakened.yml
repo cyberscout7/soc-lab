@@ -1,0 +1,33 @@
+title: Login protection weakened in the registry
+id: ca9a90eb-b693-539a-9588-594a20f44c05
+status: experimental
+description: Makes Windows keep plain passwords, or accept the old NTLM scheme.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.defense_evasion
+- attack.t1112
+logsource:
+  product: windows
+  category: registry_event
+detection:
+  wdigest:
+    TargetObject|endswith: \WDigest\UseLogonCredential
+    Details:
+    - '1'
+    - DWORD (0x00000001)
+  ntlm:
+    TargetObject|endswith: \Lsa\LMCompatibilityLevel
+    Details:
+    - '0'
+    - '1'
+    - '2'
+    - DWORD (0x00000000)
+    - DWORD (0x00000001)
+    - DWORD (0x00000002)
+  condition: wdigest or ntlm
+falsepositives:
+- Very old networks
+level: high
+custom:
+  wazuh_id: 102020

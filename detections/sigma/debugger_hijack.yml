@@ -1,0 +1,28 @@
+title: Debugger set for a Windows program
+id: e805da4b-5990-562d-bee9-763fc61cd638
+status: experimental
+description: The attacker's program starts instead of the real one, even at the login screen.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.persistence
+- attack.t1546.008
+- attack.t1546.012
+logsource:
+  product: windows
+  category: registry_event
+detection:
+  key:
+    TargetObject|contains:
+    - \Image File Execution Options\
+    - \SilentProcessExit\
+  value:
+    TargetObject|endswith:
+    - \Debugger
+    - \MonitorProcess
+  condition: key and value
+falsepositives:
+- Developers
+level: high
+custom:
+  wazuh_id: 102080

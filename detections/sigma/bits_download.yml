@@ -1,0 +1,27 @@
+title: File downloaded with bitsadmin
+id: 8a4aabb1-9801-546a-9796-66afe6a6c080
+status: experimental
+description: A Windows tool abused to fetch the next stage.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.defense_evasion
+- attack.t1197
+- attack.t1105
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  tool:
+    Image|endswith: \bitsadmin.exe
+  job:
+    CommandLine|contains:
+    - /transfer
+    - /addfile
+    - /setnotifycmdline
+  condition: tool and job
+falsepositives:
+- Old software updaters
+level: high
+custom:
+  wazuh_id: 101740

@@ -18,6 +18,15 @@ detection:
     - \powershell.exe
     - \pwsh.exe
     - \cmd.exe
+    - \whoami.exe
+    - \net.exe
+    - \mshta.exe
+    - \rundll32.exe
+    - \regsvr32.exe
+    - \wscript.exe
+    - \cscript.exe
+    - \certutil.exe
+    - \bitsadmin.exe
   condition: parent and shell
 falsepositives:
 - Management tools

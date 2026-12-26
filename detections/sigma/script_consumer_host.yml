@@ -1,0 +1,22 @@
+title: WMI script consumer started
+id: 4c7b9a92-583e-57f0-af1e-f70bb0c13f83
+status: experimental
+description: A permanent WMI subscription ran a script on this machine.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.persistence
+- attack.t1546.003
+- attack.t1047
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  host:
+    Image|endswith: \scrcons.exe
+  condition: host
+falsepositives:
+- Management agents
+level: high
+custom:
+  wazuh_id: 101980

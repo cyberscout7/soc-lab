@@ -1,0 +1,30 @@
+title: File downloaded or decoded with certutil
+id: 4a140dce-4c19-56c4-9577-4035a9e4efb5
+status: experimental
+description: A certificate tool abused to fetch or unpack a payload.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.command_and_control
+- attack.t1105
+- attack.t1140
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  tool:
+    Image|endswith: \certutil.exe
+  use:
+    CommandLine|contains:
+    - urlcache
+    - verifyctl
+    - -decode
+    - /decode
+    - -encode
+    - /encode
+  condition: tool and use
+falsepositives:
+- Certificate administrators
+level: high
+custom:
+  wazuh_id: 101760

@@ -2,9 +2,11 @@
 
   python benchmark.py tune      the half used to write the rules, and a normal Windows 10 machine
   python benchmark.py test      the half kept aside, and a normal Windows 11 machine
+  python benchmark.py fresh     recordings by another author, and normal Windows servers with Active Directory
 
 Data (downloaded, never stored in this repository):
   attacks  OTRF Security Datasets, MIT licence: recordings of attack tools running in a test network
+  fresh    sbousseaden EVTX-ATTACK-SAMPLES, GPL-3.0
   normal   NextronSystems evtx-baseline: logs of clean machines in ordinary use
 """
 import collections
@@ -27,7 +29,9 @@ DATA = Path(os.environ.get("BENCHMARK_DATA", "/work/benchmark"))
 OTRF = "d9d40ef123d2c87d5d3df28c96bcab4f0faccc87"
 BASE = "https://github.com/NextronSystems/evtx-baseline/releases/download/v0.8.5/"
 NORMAL = {"tune": ("win10-client.tgz", "d48f1b328d48db6c6dfaa9b6e232dbb454d93e833c6e1248efc0faf690b6808e"),
-          "test": ("win11-client.tgz", "6caab8391ac3cf7135e2fd5f545c7b116a2b445ec061f83d05873f8081ff0202")}
+          "test": ("win11-client.tgz", "6caab8391ac3cf7135e2fd5f545c7b116a2b445ec061f83d05873f8081ff0202"),
+          "fresh": ("win2022-ad.tgz", "dde89557c8dd19756d1fb4797f566aaa94509847c2740968bf04b5bea0b34ec1")}
+SAMPLES = "4ceed2f4706daf601c212a8f91c113dd85349a2c"
 CHANNELS = {"microsoft-windows-sysmon/operational": "Sysmon", "security": "Security", "system": "System",
             "microsoft-windows-powershell/operational": "PowerShell"}
 # The researchers cleared the event log before recording. That is their housekeeping, not the attack, so it earns nothing.
@@ -35,20 +39,28 @@ NO_CREDIT = {"event_log_cleared"}
 RULES = None
 
 
-def download():
-    DATA.mkdir(parents=True, exist_ok=True)
-    repo = DATA / "attacks"
-    if not (repo / "datasets").exists():
-        git = ["git", "-C", str(repo)]
-        repo.mkdir(exist_ok=True)
-        subprocess.run([*git, "init", "-q"], check=True)
-        subprocess.run([*git, "sparse-checkout", "set", "--no-cone", "/datasets/atomic/windows/**/host/*",
-                        "/datasets/atomic/_metadata/*"], check=True)
-        subprocess.run([*git, "fetch", "-q", "--depth", "1", "--filter=blob:none",
-                        "https://github.com/OTRF/Security-Datasets", OTRF], check=True)
-        subprocess.run([*git, "remote", "add", "origin", "https://github.com/OTRF/Security-Datasets"], check=False)
-        subprocess.run([*git, "config", "remote.origin.promisor", "true"], check=True)
-        subprocess.run([*git, "checkout", "-q", OTRF], check=True)
+def checkout(folder, url, commit, only=()):
+    if (folder / ".done").exists():
+        return
+    folder.mkdir(parents=True, exist_ok=True)
+    git = ["git", "-C", str(folder)]
+    steps = [["init", "-q"], ["config", "remote.origin.url", url], ["config", "remote.origin.promisor", "true"]]
+    if only:
+        steps.append(["sparse-checkout", "set", "--no-cone", *only])
+    steps += [["fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", commit], ["checkout", "-q", commit]]
+    for step in steps:
+        subprocess.run([*git, *step], check=True)
+    (folder / ".done").touch()
+
+
+def recordings(part):
+    if part == "fresh":
+        folder = DATA / "samples"
+        checkout(folder, "https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES", SAMPLES)
+        return sorted(folder.rglob("*.evtx"))
+    checkout(DATA / "attacks", "https://github.com/OTRF/Security-Datasets", OTRF,
+             ("/datasets/atomic/windows/**/host/*", "/datasets/atomic/_metadata/*"))
+    return sorted(p for p in (DATA / "attacks/datasets/atomic/windows").glob("*/host/*") if in_half(p.name, part))
 
 
 def normal_log(part):
@@ -83,7 +95,10 @@ def flat(raw):
 
 
 def recorded(path):
-    if zipfile.is_zipfile(path):
+    if path.suffix == ".json":
+        with open(path, "rb") as f:
+            yield from f
+    elif zipfile.is_zipfile(path):
         with zipfile.ZipFile(path) as z:
             for name in z.namelist():
                 if name.endswith(".json") and not name.startswith("__MACOSX"):
@@ -102,46 +117,65 @@ def start(folder):
 
 
 def scan_attack(path):
-    count, unreadable, hits, sample = 0, 0, collections.Counter(), {}
-    for line in recorded(path):
+    count, bad, hits, sample = 0, [0], collections.Counter(), {}
+    for raw in evtx(path, bad) if path.suffix == ".evtx" else lines(path, bad):
         count += 1
-        try:
-            event = flat(json.loads(line))
-        except ValueError:
-            unreadable += 1
-            continue
+        event = flat(raw)
         for rule in RULES if event else ():
             if rule.matches(event):
                 hits[rule.name] += 1
                 sample.setdefault(rule.name, event)
-    return str(path), count, unreadable, dict(hits), sample
+    return str(path), count, bad[0], dict(hits), sample
+
+
+def lines(path, bad):
+    for line in recorded(path):
+        try:
+            yield json.loads(line)
+        except ValueError:
+            bad[0] += 1
+
+
+def evtx(path, bad, days=None):
+    from evtx import PyEvtxParser
+    for record in readable(iter(PyEvtxParser(str(path), number_of_threads=2).records_json()), bad):
+        body = json.loads(record["data"])["Event"]
+        system, number = body["System"], body["System"]["EventID"]
+        if days is not None:
+            days.add(system["TimeCreated"]["#attributes"]["SystemTime"][:10])
+        yield dict(body.get("EventData") or {}, Channel=system["Channel"], Computer=system["Computer"],
+                   EventID=number["#text"] if isinstance(number, dict) else number)
+
+
+def readable(records, bad):
+    """Skip damaged records, and count them."""
+    while True:
+        try:
+            yield next(records)
+        except StopIteration:
+            return
+        except RuntimeError:
+            bad[0] += 1
 
 
 def scan_normal(args):
-    from evtx import PyEvtxParser
     path, member = args
-    target = DATA / "normal" / path.stem / Path(member).name
+    target = DATA / "normal" / path.stem / member
     if not target.exists():
         target.parent.mkdir(parents=True, exist_ok=True)
         with tarfile.open(path) as t, open(target, "wb") as out:
             source = t.extractfile(member)
             while block := source.read(1 << 20):
                 out.write(block)
-    count, hits, sample, days = 0, collections.Counter(), {}, set()
-    for record in PyEvtxParser(str(target), number_of_threads=2).records_json():
+    count, hits, sample, days, bad = 0, collections.Counter(), {}, set(), [0]
+    for raw in evtx(target, bad, days):
         count += 1
-        body = json.loads(record["data"])["Event"]
-        system = body["System"]
-        number = system["EventID"]
-        raw = dict(body.get("EventData") or {}, Channel=system["Channel"], Computer=system["Computer"],
-                   EventID=number["#text"] if isinstance(number, dict) else number)
-        days.add(system["TimeCreated"]["#attributes"]["SystemTime"][:10])
         event = flat(raw)
         for rule in RULES if event else ():
             if rule.matches(event):
                 hits[rule.name] += 1
                 sample.setdefault(rule.name, []).append(event)
-    return member, count, dict(hits), sample, sorted(days)
+    return member, count, dict(hits), sample, sorted(days), bad[0]
 
 
 def techniques():
@@ -161,9 +195,8 @@ def family(ids):
 
 
 def run(part, folder=sigma.RULES):
-    download()
     rules = {r.name: r for r in sigma.load(folder)}
-    files = sorted(p for p in (DATA / "attacks/datasets/atomic/windows").glob("*/host/*") if in_half(p.name, part))
+    files = recordings(part)
     normal = normal_log(part)
     wanted = ("Sysmon%4Operational.evtx", "/Security.evtx", "/System.evtx", "-PowerShell%4Operational.evtx")
     with tarfile.open(normal) as t:
@@ -172,24 +205,25 @@ def run(part, folder=sigma.RULES):
         clean = [pool.submit(scan_normal, (normal, m)) for m in members]
         attacks = list(pool.map(scan_attack, sorted(files, key=lambda p: -p.stat().st_size)))
         clean = [c.result() for c in clean]
-    names = techniques()
+    names = {} if part == "fresh" else techniques()
     rows, samples = [], []
     for path, count, unreadable, hits, sample in sorted(attacks):
         title, ids = names.get(Path(path).name, (Path(path).name.split(".")[0], []))
         hits = {h: n for h, n in hits.items() if h not in NO_CREDIT}
         fired = {t for h in hits for t in rules[h].techniques}
-        rows.append({"file": Path(path).name, "tactic": Path(path).parts[-3], "title": title, "techniques": ids,
+        rows.append({"file": Path(path).name, "tactic": Path(path).parts[-2 if part == "fresh" else -3], "title": title, "techniques": ids,
                      "events": count, "unreadable": unreadable, "rules": hits, "detected": bool(hits),
                      "technique_match": bool(family(ids) & family(fired))})
         samples += [e for e in sample.values()]
     noise = collections.Counter()
-    for _, _, hits, _, _ in clean:
+    for _, _, hits, _, _, _ in clean:
         noise.update(hits)
     result = {
         "part": part, "rules": len(rules), "recordings": len(rows), "attack_events": sum(r["events"] for r in rows),
         "detected": sum(r["detected"] for r in rows), "labelled": sum(bool(r["techniques"]) for r in rows),
         "technique_match": sum(r["technique_match"] for r in rows),
-        "normal_events": sum(c[1] for c in clean), "normal_days": len({d for c in clean for d in c[4]}),
+        "normal_events": sum(c[1] for c in clean), "normal_unreadable": sum(c[5] for c in clean),
+        "normal_days": len({d for c in clean for d in c[4]}),
         "false_alerts": sum(noise.values()), "false_alerts_by_rule": dict(noise.most_common()), "rows": rows}
     return result, samples, [e for c in clean for es in c[3].values() for e in es]
 

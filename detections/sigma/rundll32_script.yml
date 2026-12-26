@@ -1,0 +1,32 @@
+title: rundll32 ran a script or a file from the web
+id: 92409b76-1580-53eb-bcf5-4ca9823e64da
+status: experimental
+description: A trusted loader abused to run code.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.defense_evasion
+- attack.t1218.011
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  tool:
+    Image|endswith: \rundll32.exe
+  script:
+    CommandLine|contains:
+    - 'javascript:'
+    - 'vbscript:'
+    - url.dll
+    - ieadvpack
+    - advpack.dll
+    - zipfldr.dll
+    - pcwutl.dll
+    - 'http:'
+    - 'https:'
+  condition: tool and script
+falsepositives:
+- Links opened from old programs
+level: high
+custom:
+  wazuh_id: 101840
