@@ -44,7 +44,7 @@ flowchart LR
     E --> F[CI checks it in<br/>the real SIEM]
     F --> G[Measure on<br/>unseen attacks]
     G -- misses --> A
-    G ~~~ Z[" "]
+    G ~~~ Z["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
     style Z fill:none,stroke:none
 ```
 
@@ -59,7 +59,7 @@ flowchart LR
     D -- yes --> F{Attacker got in?}
     F -- no --> G[Medium: ticket,<br/>same shift]
     F -- yes --> H[High or critical: ticket,<br/>L2 within 15 to 30 minutes]
-    G ~~~ Z[" "]
+    G ~~~ Z["&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"]
     style Z fill:none,stroke:none
 ```
 
