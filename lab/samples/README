@@ -1,0 +1,2 @@
+windows.jsonl: single events from OTRF Security Datasets (https://github.com/OTRF/Security-Datasets), MIT licence, see LICENSE.
+Long values are cut to the part a rule looks for.

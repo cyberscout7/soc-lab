@@ -1,0 +1,38 @@
+# Downloads the recordings, measures every rule again and compares with the published results.
+name: Benchmark
+on:
+  workflow_dispatch:
+  push:
+    paths: ["detections/sigma/**", "lab/benchmark.py", "lab/sigma.py", "results/**", ".github/workflows/benchmark.yml"]
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {part: tune, published: round2-tune}
+          - {part: test, published: round2-heldout}
+          - {part: fresh, published: round2-fresh}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q PyYAML==6.0.3 evtx==0.19.0
+      - name: Measure
+        env: {BENCHMARK_DATA: /tmp/data, BENCHMARK_OUT: /tmp}
+        run: python lab/benchmark.py ${{ matrix.part }} | cut -c1-300 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Same as published
+        run: |
+          python - <<'EOF'
+          import json
+          new = json.load(open("/tmp/benchmark-${{ matrix.part }}.json"))
+          old = json.load(open("results/${{ matrix.published }}.json"))
+          for row in new["rows"]:
+              row["rules"] = sorted(row["rules"])
+          assert new == old, {k: (old[k], new[k]) for k in old if k != "rows" and old[k] != new[k]} or "rows differ"
+          print("Every number matches.")
+          EOF

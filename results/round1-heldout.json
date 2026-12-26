@@ -1,0 +1,978 @@
+{
+ "part": "test",
+ "rules": 36,
+ "recordings": 66,
+ "attack_events": 419806,
+ "detected": 40,
+ "labelled": 61,
+ "technique_match": 24,
+ "normal_events": 1730841,
+ "normal_unreadable": 1,
+ "normal_days": 2,
+ "false_alerts": 2,
+ "false_alerts_by_rule": {
+  "firewall_opened": 2
+ },
+ "rows": [
+  {
+   "file": "msf_record_mic.zip",
+   "tactic": "collection",
+   "title": "MSF Record Mic",
+   "techniques": [
+    "T1123"
+   ],
+   "events": 6202,
+   "unreadable": 0,
+   "rules": [],
+   "detected": false,
+   "technique_match": false
+  },
+  {
+   "file": "cmd_dumping_ntds_dit_file_ntdsutil.zip",
+   "tactic": "credential_access",
+   "title": "Dumping NTDS.dit using NTDSutil",
+   "techniques": [
+    "T1003.003"
+   ],
+   "events": 11184,
+   "unreadable": 0,
+   "rules": [
+    "credential_files"
+   ],
+   "detected": true,
+   "technique_match": true
+  },
+  {
+   "file": "cmd_psexec_lsa_secrets_dump.zip",
+   "tactic": "credential_access",
+   "title": "Psexec Reg LSA Secrets Dump",
+   "techniques": [
+    "T1003.004"
+   ],
+   "events": 286,
+   "unreadable": 0,
+   "rules": [
+    "credential_files"
+   ],
+   "detected": true,
+   "technique_match": true
+  },
+  {
+   "file": "cmd_sam_copy_esentutl.zip",
+   "tactic": "credential_access",
+   "title": "SAM Copy via Esentutl VSS",
+   "techniques": [
+    "T1003.002"
+   ],
+   "events": 915,
+   "unreadable": 0,
+   "rules": [],
+   "detected": false,
+   "technique_match": false
+  },
+  {
+   "file": "empire_dcsync_dcerpc_drsuapi_DsGetNCChanges.zip",
+   "tactic": "credential_access",
+   "title": "Empire DCSync",
+   "techniques": [
+    "T1003.006"
+   ],
+   "events": 8465,
+   "unreadable": 0,
+   "rules": [
+    "dcsync",
+    "powershell_attack_module"
+   ],
+   "detected": true,
+   "technique_match": true
+  },
+  {
+   "file": "empire_mimikatz_backupkeys_dcerpc_smb_lsarpc.zip",
+   "tactic": "credential_access",
+   "title": "Empire Mimikatz Backup Keys",
+   "techniques": [
+    "T1003"
+   ],
+   "events": 7887,
+   "unreadable": 0,
+   "rules": [
+    "powershell_attack_module"
+   ],
+   "detected": true,
+   "technique_match": false
+  },
+  {
+   "file": "empire_mimikatz_logonpasswords.zip",
+   "tactic": "credential_access",
+   "title": "Empire Mimikatz LogonPasswords",
+   "techniques": [
+    "T1003.001"
+   ],
+   "events": 6026,
+   "unreadable": 0,
+   "rules": [
+    "lsass_access",
+    "powershell_attack_module"
+   ],
+   "detected": true,
+   "technique_match": true
+  },
+  {
+   "file": "empire_mimikatz_lsadump_patch.zip",
+   "tactic": "credential_access",
+   "title": "Empire Mimikatz Lsadump LSA Patch",
+   "techniques": [
+    "T1003.001"
+   ],
+   "events": 6982,
+   "unreadable": 0,
+   "rules": [
+    "lsass_access",
+    "powershell_attack_module"
+   ],
+   "detected": true,
+   "technique_match": true
+  },
+  {
+   "file": "empire_powerdump_sam_access.zip",
+   "tactic": "credential_access",
+   "title": "Empire Powerdump Extract Hashes",
+   "techniques": [
+    "T1003.002"
+   ],
+   "events": 1182,
+   "unreadable": 0,
+   "rules": [
+    "lsass_access"
+   ],
+   "detected": true,
+   "technique_match": true
+  },
+  {
+   "file": "empire_shell_reg_dump_sam.zip",
+   "tactic": "credential_access",
+   "title": "Empire Reg Dump SAM Hive",
+   "techniques": [
+    "T1003.002"
+   ],
+   "events": 738,
+   "unreadable": 0,
+   "rules": [
+    "credential_files"
+   ],
+   "detected": true,
+   "technique_match": true
+  },
+  {
+   "file": "empire_shell_rubeus_asktgt_createnetonly.zip",
+   "tactic": "credential_access",
+   "title": "Rubeus Elevated ASKTGT CreateNetOnly",
+   "techniques": [
+    "T1003.003"
+   ],
+   "events": 3590,
+   "unreadable": 0,
+   "rules": [
+    "attack_tool_name",
+    "kerberos_ticket_tool"
+   ],
+   "detected": true,
+   "technique_match": false
+  },
+  {
+   "file": "psh_input_capture_promptforcreds.zip",
+   "tactic": "credential_access",
+   "title": "UI Prompt For Credentials Function",
+   "techniques": [
+    "T1056.002"
+   ],
+   "events": 163,
+   "unreadable": 0,
+   "rules": [],
+   "detected": false,
+   "technique_match": false
+  },
+  {
+   "file": "psh_windows_vault_web_credentials.zip",
+   "tactic": "credential_access",
+   "title": "Windows Vault Web Credentials",
+   "techniques": [
+    "T1055"
+   ],
+   "events": 120,
+   "unreadable": 0,
+   "rules": [],
+   "detected": false,
+   "technique_match": false
+  },
+  {
+   "file": "auditpol_system_user_auditpolicy_modification.zip",
+   "tactic": "defense_evasion",
+   "title": "Disabling Windows Event Logging via Audit Policy Modification",
+   "techniques": [
+    "T1562.002"
+   ],
+   "events": 13645,
+   "unreadable": 0,
+   "rules": [],
+   "detected": false,
+   "technique_match": false
+  },
+  {
+   "file": "cmd_bitsadmin_download_psh_script.zip",
+   "tactic": "defense_evasion",
+   "title": "Bitsadmin Download Malicious File",
+   "techniques": [
+    "T1197"
+   ],
+   "events": 424,
+   "unreadable": 0,
+   "rules": [],
+   "detected": false,
+   "technique_match": false
+  },
+  {
+   "file": "cmd_mshta_vbscript_execute_psh.zip",
+   "tactic": "defense_evasion",
+   "title": "Mshta VBScript Execute PowerShell",
+   "techniques": [
+    "T1218.005"
+   ],
+   "events": 1127,
+   "unreadable": 0,
+   "rules": [
+    "mshta_script",
+    "script_host_shell"
+   ],
+   "detected": true,
+   "technique_match": true
+  },
+  {
+   "file": "cmd_psh_stop_netprofm_eventlog_after_reboot.zip",
+   "tactic": "defense_evasion",
+   "title": "Stopping Event Log Service after Stopping Depending Services",
+   "techniques": [
+    "T1562.002"
+   ],
+   "events": 12704,
+   "unreadable": 0,
+   "rules": [],
+   "detected": false,
+   "technique_match": false
+  },
+  {
+   "file": "cmd_psh_stop_netprofm_eventlog_before_reboot.zip",
+   "tactic": "defense_evasion",
+   "title": "Stopping Event Log Service after Stopping Depending Services",
+   "techniques": [
+    "T1562.002"
+   ],
+   "events": 7511,
+   "unreadable": 0,
+   "rules": [],
+   "detected": false,
+   "technique_match": false
+  },
+  {
+   "file": "cmd_stop_event_logging_controlset001_minint_key.zip",
+   "tactic": "defense_evasion",
+   "title": "Stopping Event Logging via Creation of MiniNt Registry Key",
+   "techniques": [
+    "T1562.002"
+   ],
+   "events": 16010,
+   "unreadable": 0,
+   "rules": [
+    "logging_disabled_command",
+    "logging_disabled_registry"
+   ],
+   "detected": true,
+   "technique_match": true
+  },
+  {
+   "file": "covenant_lolbin_wuauclt_createremotethread.zip",
+   "tactic": "defense_evasion",
+   "title": "Covenant Wuauclt CreateRemoteThread Execution",
+   "techniques": [
+    "T1218"
+   ],
+   "events": 1326,
+   "unreadable": 0,
+   "rules": [],
+   "detected": false,
+   "technique_match": false
+  },
+  {
+   "file": "empire_dllinjection_LoadLibrary_CreateRemoteThread.zip",
+   "tactic": "defense_evasion",
+   "title": "Empire Invoke DLLInjection",
+   "techniques": [
+    "T1055.001"
+   ],
+   "events": 12200,
+   "unreadable": 0,
+   "rules": [
+    "remote_thread"
+   ],
+   "detected": true,
+   "technique_match": true
+  },
+  {
+   "file": "empire_enable_rdp.tar.gz",
+   "tactic": "defense_evasion",
+   "title": "Empire Enable RDP",
+   "techniques": [
+    "T1112"
+   ],
+   "events": 2668,
+   "unreadable": 0,
+   "rules": [],
+   "detected": false,
+   "technique_match": false
+  },
+  {
+   "file": "empire_launcher_sct_regsvr32.zip",
+   "tactic": "defense_evasion",
+   "title": "Empire Regsvr32 Execution",
+   "techniques": [
+    "T1218.010"
+   ],
+   "events": 2390,
+   "unreadable": 0,
+   "rules": [
+    "powershell_attack_script",
+    "powershell_encoded",
+    "powershell_hidden"
+   ],
+   "detected": true,
+   "technique_match": false
+  },
+  {
+   "file": "empire_monologue_netntlm_downgrade.zip",
+   "tactic": "defense_evasion",
+   "title": "Empire Invoke InternalMonologue",
+   "techniques": [
+    "T1112"
+   ],
+   "events": 1635,
+   "unreadable": 0,
+   "rules": [],
+   "detected": false,
+   "technique_match": false
+  },
+  {
+   "file": "empire_wdigest_downgrade.tar.gz",
+   "tactic": "defense_evasion",
+   "title": "Empire WDigest Downgrade",
+   "techniques": [
+    "T1112"
+   ],
+   "events": 2710,
+   "unreadable": 0,
+   "rules": [],
+   "detected": false,
+   "technique_match": false
+  },
+  {
+   "file": "empire_wmic_add_user_backdoor.zip",
+   "tactic": "defense_evasion",
+   "title": "Empire Remote WMIC Add User",
+   "techniques": [
+    "T1047"
+   ],
+   "events": 12278,
+   "unreadable": 0,
+   "rules": [
+    "account_discovery"
+   ],
+   "detected": true,
+   "technique_match": false
+  },
+  {
+   "file": "psh_disable_eventlog_service_startuptype_modification.zip",
+   "tactic": "defense_evasion",
+   "title": "Stopping Event Log Service via Modification of Start Up Type",
+   "techniques": [
+    "T1562.002"
+   ],
+   "events": 6563,
+   "unreadable": 0,
+   "rules": [
+    "logging_disabled_registry",
+    "powershell_attack_module",
+    "powershell_attack_script"
+   ],
+   "detected": true,
+   "technique_match": true
+  },
+  {
+   "file": "psh_hh_local_html_payload.zip",
+   "tactic": "defense_evasion",
+   "title": "HH Execution of Local Compiled HTML Payload",
+   "techniques": [
+    "T1218.001"
+   ],
+   "events": 1221,
+   "unreadable": 0,
+   "rules": [],
+   "detected": false,
+   "technique_match": false
+  },
+  {
+   "file": "psh_mavinject_dll_notepad.zip",
+   "tactic": "defense_evasion",
+   "title": "Mavinject Process DLL Injection",
+   "techniques": [
+    "T1055"
+   ],
+   "events": 509,
+   "unreadable": 0,
+   "rules": [
+    "remote_thread"
+   ],
+   "detected": true,
+   "technique_match": true
+  },
+  {
+   "file": "psh_metasploit_stop_netprofm_eventlog_after_reboot.zip",
+   "tactic": "defense_evasion",
+   "title": "Stopping Event Log Service after Stopping Depending Services",
+   "techniques": [
+    "T1562.002"
+   ],
+   "events": 10854,
+   "unreadable": 0,
+   "rules": [
+    "powershell_attack_module",
+    "powershell_attack_script"
+   ],
+   "detected": true,
+   "technique_match": true
+  },
+  {
+   "file": "psh_mshta_html_application_execution.zip",
+   "tactic": "defense_evasion",
+   "title": "Mshta HTML Application (HTA) Execution",
+   "techniques": [
+    "T1218.005"
+   ],
+   "events": 1553,
+   "unreadable": 0,
+   "rules": [
+    "mshta_script",
+    "script_host_shell"
+   ],
+   "detected": true,
+   "technique_match": true
+  },
+  {
+   "file": "psh_stop_event_logging_controlset001_minint_key.zip",
+   "tactic": "defense_evasion",
+   "title": "Stopping Event Logging via Creation of MiniNt Registry Key",
+   "techniques": [
+    "T1562.002"
+   ],
+   "events": 8285,
+   "unreadable": 0,
+   "rules": [
+    "logging_disabled_registry",
+    "powershell_attack_module",
+    "powershell_attack_script"
+   ],
+   "detected": true,
+   "technique_match": true
+  },
+  {
+   "file": "purplesharp_pe_injection_createremotethread.zip",
+   "tactic": "defense_evasion",
+   "title": "PurpleSharp PE Injection CreateRemoteThread",
+   "techniques": [
+    "T1055.002"
+   ],
+   "events": 692,
+   "unreadable": 0,
+   "rules": [
+    "attack_tool_name",
+    "remote_thread"
+   ],
+   "detected": true,
+   "technique_match": true
+  },
+  {
+   "file": "reg_stop_event_logging_controlset001_minint_key.zip",
+   "tactic": "defense_evasion",
+   "title": "Stopping Event Logging via Creation of MiniNt Registry Key",
+   "techniques": [
+    "T1562.002"
+   ],
+   "events": 4923,
+   "unreadable": 0,
+   "rules": [
+    "logging_disabled_registry"
+   ],
+   "detected": true,
+   "technique_match": true
+  },
+  {
+   "file": "reg_stop_event_logging_controlset_minint_key.zip",
+   "tactic": "defense_evasion",
+   "title": "Stopping Event Logging via Creation of MiniNt Registry Key",
+   "techniques": [
+    "T1562.002"
+   ],
+   "events": 6133,
+   "unreadable": 0,
+   "rules": [
+    "logging_disabled_registry"
+   ],
+   "detected": true,
+   "technique_match": true
+  },
+  {
+   "file": "cmd_seatbelt_group_user.zip",
+   "tactic": "discovery",
+   "title": "Seatbelt Group User Discovery",
+   "techniques": [
+    "T1012"
+   ],
+   "events": 451,
+   "unreadable": 0,
+   "rules": [
+    "attack_tool_name"
+   ],
+   "detected": true,
+   "technique_match": false
+  },
+  {
+   "file": "empire_getsession_dcerpc_smb_srvsvc_NetSessEnum.zip",
+   "tactic": "discovery",
+   "title": "Empire Remote Get Session",
+   "techniques": [
+    "T1049"
+   ],
+   "events": 5047,
+   "unreadable": 0,
+   "rules": [
+    "powershell_attack_module"
+   ],
+   "detected": true,
+   "technique_match": false
+  },
+  {
+   "file": "empire_shell_rpc_samr_smb_group_domain_admins_standard_user.zip",
+   "tactic": "discovery",
+   "title": "Empire Shell Net Domain Admins",
+   "techniques": [
+    "T1069.002"
+   ],
+   "events": 1749,
+   "unreadable": 0,
+   "rules": [
+    "account_discovery"
+   ],
+   "detected": true,
+   "technique_match": true
+  },
+  {
+   "file": "cmd_sharpview_pcre_net.zip",
+   "tactic": "execution",
+   "title": "SharpView PCRE.NET",
+   "techniques": [
+    "T1059"
+   ],
+   "events": 267,
+   "unreadable": 0,
+   "rules": [],
+   "detected": false,
+   "technique_match": false
+  },
+  {
+   "file": "psh_python_webserver.zip",
+   "tactic": "execution",
+   "title": "Python HTTP Server",
+   "techniques": [
+    "T1059"
+   ],
+   "events": 2395,
+   "unreadable": 0,
+   "rules": [
+    "firewall_opened"
+   ],
+   "detected": true,
+   "technique_match": false
+  },
+  {
+   "file": "aadinternals_export_adfsdatabaseconfig_remotely.zip",
+   "tactic": "lateral_movement",
+   "title": "Export ADFS Database Configuration Remotely",
+   "techniques": [
+    "T0000"
+   ],
+   "events": 285,
+   "unreadable": 0,
+   "rules": [],
+   "detected": false,
+   "technique_match": false
+  },
+  {
+   "file": "covenant_com_wsman_automation.zip",
+   "tactic": "lateral_movement",
+   "title": "covenant_com_wsman_automation",
+   "techniques": [],
+   "events": 811,
+   "unreadable": 0,
+   "rules": [],
+   "detected": false,
+   "technique_match": false
+  },
+  {
+   "file": "covenant_copy_smb_CreateRequest.zip",
+   "tactic": "lateral_movement",
+   "title": "Covenant Remote File Copy",
+   "techniques": [
+    "T1021.002"
+   ],
+   "events": 506,
+   "unreadable": 0,
+   "rules": [
+    "program_to_admin_share"
+   ],
+   "detected": true,
+   "technique_match": true
+  },
+  {
+   "file": "covenant_dcom_executeexcel4macro_blocked.zip",
+   "tactic": "lateral_movement",
+   "title": "covenant_dcom_executeexcel4macro_blocked",
+   "techniques": [],
+   "events": 1200,
+   "unreadable": 0,
+   "rules": [],
+   "detected": false,
+   "technique_match": false
+  },
+  {
+   "file": "covenant_psremoting_command.zip",
+   "tactic": "lateral_movement",
+   "title": "Covenant PowerShell Remoting Command",
+   "techniques": [
+    "T1021.006"
+   ],
+   "events": 4284,
+   "unreadable": 0,
+   "rules": [
+    "lsass_access"
+   ],
+   "detected": true,
+   "technique_match": false
+  },
+  {
+   "file": "covenant_sharpsc_query_dcerpc_smb_svcctl.zip",
+   "tactic": "lateral_movement",
+   "title": "Covenant SharpSC Query",
+   "techniques": [
+    "T1021.002"
+   ],
+   "events": 349,
+   "unreadable": 0,
+   "rules": [],
+   "detected": false,
+   "technique_match": false
+  },
+  {
+   "file": "covenant_sharpsc_start_dcerpc_smb_svcctl.zip",
+   "tactic": "lateral_movement",
+   "title": "Covenant SharpSC Start",
+   "techniques": [
+    "T1021.002"
+   ],
+   "events": 6046,
+   "unreadable": 0,
+   "rules": [],
+   "detected": false,
+   "technique_match": false
+  },
+  {
+   "file": "covenant_sharpsc_stop_dcerpc_smb_svcctl.zip",
+   "tactic": "lateral_movement",
+   "title": "Covenant SharpSC Stop Service",
+   "techniques": [
+    "T1021.002"
+   ],
+   "events": 1264,
+   "unreadable": 0,
+   "rules": [],
+   "detected": false,
+   "technique_match": false
+  },
+  {
+   "file": "covenant_sharpwmi_create_dcerpc_wmi.zip",
+   "tactic": "lateral_movement",
+   "title": "Covenant SharpWMI Exec",
+   "techniques": [
+    "T1047"
+   ],
+   "events": 2343,
+   "unreadable": 0,
+   "rules": [],
+   "detected": false,
+   "technique_match": false
+  },
+  {
+   "file": "covenant_wmi_remote_event_subscription_ActiveScriptEventConsumers.zip",
+   "tactic": "lateral_movement",
+   "title": "Covenant Remote WMI Eventing ActiveScriptEventConsumers",
+   "techniques": [
+    "T1047"
+   ],
+   "events": 3719,
+   "unreadable": 0,
+   "rules": [],
+   "detected": false,
+   "technique_match": false
+  },
+  {
+   "file": "covenant_wmi_wbemcomn_dll_hijack.zip",
+   "tactic": "lateral_movement",
+   "title": "Covenant Remote WMI Wbemcomn DLL Hijacking",
+   "techniques": [
+    "T1047"
+   ],
+   "events": 8947,
+   "unreadable": 0,
+   "rules": [
+    "program_to_admin_share"
+   ],
+   "detected": true,
+   "technique_match": false
+  },
+  {
+   "file": "empire_dcom_shellwindows_stager.zip",
+   "tactic": "lateral_movement",
+   "title": "Empire Invoke DCOM ShellWindows",
+   "techniques": [
+    "T1021.003"
+   ],
+   "events": 32706,
+   "unreadable": 0,
+   "rules": [
+    "powershell_attack_script",
+    "powershell_encoded",
+    "powershell_hidden"
+   ],
+   "detected": true,
+   "technique_match": false
+  },
+  {
+   "file": "empire_psexec_dcerpc_tcp_svcctl.zip",
+   "tactic": "lateral_movement",
+   "title": "Empire Invoke PsExec",
+   "techniques": [
+    "T1021"
+   ],
+   "events": 4348,
+   "unreadable": 0,
+   "rules": [
+    "powershell_attack_script",
+    "powershell_encoded",
+    "powershell_hidden",
+    "service_installed_shell",
+    "service_runs_shell"
+   ],
+   "detected": true,
+   "technique_match": false
+  },
+  {
+   "file": "empire_wmic_add_user_backdoor.zip",
+   "tactic": "lateral_movement",
+   "title": "Empire Remote WMIC Add User",
+   "techniques": [
+    "T1047"
+   ],
+   "events": 12278,
+   "unreadable": 0,
+   "rules": [
+    "account_discovery"
+   ],
+   "detected": true,
+   "technique_match": false
+  },
+  {
+   "file": "mimikatz_CVE-2020-1472_Unauthenticated_NetrServerAuthenticate2.zip",
+   "tactic": "lateral_movement",
+   "title": "Mimikatz Netlogon Unauthenticated NetrServerAuthenticate2",
+   "techniques": [
+    "T1210"
+   ],
+   "events": 790,
+   "unreadable": 0,
+   "rules": [
+    "attack_tool_name"
+   ],
+   "detected": true,
+   "technique_match": false
+  },
+  {
+   "file": "purplesharp_ad_playbook_I_2020-10-22042947.json",
+   "tactic": "lateral_movement",
+   "title": "purplesharp_ad_playbook_I_2020-10-22042947",
+   "techniques": [],
+   "events": 25993,
+   "unreadable": 0,
+   "rules": [
+    "attack_tool_name",
+    "winrm_shell"
+   ],
+   "detected": true,
+   "technique_match": false
+  },
+  {
+   "file": "schtask_modification.zip",
+   "tactic": "lateral_movement",
+   "title": "Remote Scheduled Task Modification",
+   "techniques": [
+    "T1053.005"
+   ],
+   "events": 2658,
+   "unreadable": 1,
+   "rules": [],
+   "detected": false,
+   "technique_match": false
+  },
+  {
+   "file": "cmd_userinitmprlogonscript_batch.zip",
+   "tactic": "persistence",
+   "title": "Logon Scripts via UserInitMprLogonScript",
+   "techniques": [
+    "T1037.001"
+   ],
+   "events": 122,
+   "unreadable": 0,
+   "rules": [],
+   "detected": false,
+   "technique_match": false
+  },
+  {
+   "file": "covenant_persiststartup.tar.gz",
+   "tactic": "persistence",
+   "title": "covenant_persiststartup",
+   "techniques": [],
+   "events": 1238,
+   "unreadable": 0,
+   "rules": [],
+   "detected": false,
+   "technique_match": false
+  },
+  {
+   "file": "empire_persistence_registry_modification_run_keys_standard_user.zip",
+   "tactic": "persistence",
+   "title": "Empire Userland Registry Run Keys",
+   "techniques": [
+    "T1547.001"
+   ],
+   "events": 40569,
+   "unreadable": 0,
+   "rules": [
+    "credential_files",
+    "powershell_attack_script",
+    "powershell_encoded",
+    "run_key_script",
+    "script_host_shell"
+   ],
+   "detected": true,
+   "technique_match": true
+  },
+  {
+   "file": "empire_schtasks_creation_execution_elevated_user.zip",
+   "tactic": "persistence",
+   "title": "Empire Elevated Scheduled Tasks",
+   "techniques": [
+    "T1053.005"
+   ],
+   "events": 59399,
+   "unreadable": 0,
+   "rules": [
+    "powershell_attack_script",
+    "scheduled_task_shell"
+   ],
+   "detected": true,
+   "technique_match": true
+  },
+  {
+   "file": "empire_schtasks_creation_standard_user.zip",
+   "tactic": "persistence",
+   "title": "Empire Userland Scheduled Tasks",
+   "techniques": [
+    "T1053.005"
+   ],
+   "events": 1297,
+   "unreadable": 0,
+   "rules": [
+    "scheduled_task_shell"
+   ],
+   "detected": true,
+   "technique_match": true
+  },
+  {
+   "file": "proxylogon_ssrf_rce_poc.zip",
+   "tactic": "persistence",
+   "title": "Exchange ProxyLogon SSRF RCE Vuln POC",
+   "techniques": [
+    "T1505.003"
+   ],
+   "events": 10487,
+   "unreadable": 0,
+   "rules": [],
+   "detected": false,
+   "technique_match": false
+  },
+  {
+   "file": "cmd_service_mod_fax.zip",
+   "tactic": "privilege_escalation",
+   "title": "Service Modification Fax",
+   "techniques": [
+    "T1543.003"
+   ],
+   "events": 437,
+   "unreadable": 0,
+   "rules": [
+    "service_runs_shell"
+   ],
+   "detected": true,
+   "technique_match": true
+  },
+  {
+   "file": "empire_invoke_runas.tar.gz",
+   "tactic": "privilege_escalation",
+   "title": "empire_invoke_runas",
+   "techniques": [],
+   "events": 2581,
+   "unreadable": 0,
+   "rules": [
+    "powershell_attack_script",
+    "powershell_encoded",
+    "powershell_hidden",
+    "script_host_shell"
+   ],
+   "detected": true,
+   "technique_match": false
+  },
+  {
+   "file": "empire_uac_shellapi_fodhelper.zip",
+   "tactic": "privilege_escalation",
+   "title": "Invoke BypassUAC FodHelper",
+   "techniques": [
+    "T1548.002"
+   ],
+   "events": 4139,
+   "unreadable": 0,
+   "rules": [
+    "powershell_attack_script",
+    "powershell_encoded",
+    "powershell_hidden"
+   ],
+   "detected": true,
+   "technique_match": false
+  }
+ ]
+}

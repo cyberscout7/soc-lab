@@ -39,6 +39,7 @@ services:
       - ./config/certs/wazuh.manager-key.pem:/etc/ssl/filebeat.key
       - ./config/wazuh/ossec.conf:/wazuh-config-mount/etc/ossec.conf
       - ./config/wazuh/lab_rules.xml:/wazuh-config-mount/etc/rules/lab_rules.xml
+      - ./detections/wazuh/windows_rules.xml:/wazuh-config-mount/etc/rules/windows_rules.xml
       - ./config/wazuh/lab-bad-domains:/wazuh-config-mount/etc/lists/lab-bad-domains
       - lab-logs:/lab-logs:ro
 
@@ -114,6 +115,7 @@ services:
     volumes:
       - lab-logs:/lab-logs
       - ./work:/work
+      - ./detections:/detections
       - ./config/certs:/certs
 
 volumes:

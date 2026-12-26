@@ -1,0 +1,1114 @@
+<!-- Compiled from detections/sigma. Do not edit: run `lab rules`. -->
+<group name="lab,windows,">
+  <rule id="101000" level="0">
+    <decoded_as>json</decoded_as>
+    <field name="soc_log">^windows$</field>
+    <description>Windows event from the lab.</description>
+  </rule>
+  <rule id="101080" level="14">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:comsvcs)</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:MiniDump|\#24)</field>
+    <description>LSASS memory dumped with comsvcs.dll on $(Computer)</description>
+    <mitre><id>T1003.001</id></mitre>
+  </rule>
+  <rule id="101081" level="14">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:comsvcs)</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:MiniDump|\#24)</field>
+    <description>LSASS memory dumped with comsvcs.dll on $(Computer)</description>
+    <mitre><id>T1003.001</id></mitre>
+  </rule>
+  <rule id="101120" level="14">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">(?is)^(?:4662)\Z</field>
+    <field name="Properties" type="pcre2">(?is)(?:1131f6aa\-9c07\-11d1\-f79f\-00c04fc2dcd2|1131f6ad\-9c07\-11d1\-f79f\-00c04fc2dcd2|89e95b76\-444d\-4c62\-991a\-0facbeda640c)</field>
+    <field name="SubjectUserName" type="pcre2" negate="yes">(?is)(?:\$)\Z</field>
+    <description>Directory replication by a user account (DCSync) on $(Computer)</description>
+    <mitre><id>T1003.006</id></mitre>
+  </rule>
+  <rule id="101380" level="14">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:12|13|14)$</field>
+    <field name="TargetObject" type="pcre2">(?is)(?:\\Services\\)</field>
+    <field name="TargetObject" type="pcre2">(?is)(?:\\ImagePath)\Z</field>
+    <field name="Details" type="pcre2">(?is)(?:COMSPEC|powershell|cmd\.exe|cmd\ /c|\\ADMIN\$)</field>
+    <description>New service that runs a command shell on $(Computer)</description>
+    <mitre><id>T1569.002</id><id>T1543.003</id></mitre>
+  </rule>
+  <rule id="101400" level="14">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^System$</field>
+    <field name="EventID" type="pcre2">(?is)^(?:7045)\Z</field>
+    <field name="ImagePath" type="pcre2">(?is)(?:COMSPEC|powershell|cmd\.exe|cmd\ /c|\\ADMIN\$)</field>
+    <description>Service installed that runs a command shell on $(Computer)</description>
+    <mitre><id>T1569.002</id><id>T1543.003</id></mitre>
+  </rule>
+  <rule id="101640" level="14">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:asktgt|asktgs|kerberoast|asreproast|\ /ptt|kerberos::)</field>
+    <description>Kerberos ticket requested or injected with a tool on $(Computer)</description>
+    <mitre><id>T1558</id><id>T1550.003</id></mitre>
+  </rule>
+  <rule id="101641" level="14">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:asktgt|asktgs|kerberoast|asreproast|\ /ptt|kerberos::)</field>
+    <description>Kerberos ticket requested or injected with a tool on $(Computer)</description>
+    <mitre><id>T1558</id><id>T1550.003</id></mitre>
+  </rule>
+  <rule id="101900" level="14">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="ParentImage" type="pcre2">(?is)(?:\\w3wp\.exe|\\httpd\.exe|\\nginx\.exe|\\php\-cgi\.exe|\\tomcat9\.exe|\\sqlservr\.exe)\Z</field>
+    <field name="Image" type="pcre2">(?is)(?:\\powershell\.exe|\\pwsh\.exe|\\cmd\.exe|\\whoami\.exe|\\net\.exe|\\certutil\.exe)\Z</field>
+    <description>Web server started a shell on $(Computer)</description>
+    <mitre><id>T1505.003</id><id>T1190</id></mitre>
+  </rule>
+  <rule id="101901" level="14">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="ParentImage" type="pcre2">(?is)(?:\\w3wp\.exe|\\httpd\.exe|\\nginx\.exe|\\php\-cgi\.exe|\\tomcat9\.exe|\\sqlservr\.exe)\Z</field>
+    <field name="Image" type="pcre2">(?is)(?:\\powershell\.exe|\\pwsh\.exe|\\cmd\.exe|\\whoami\.exe|\\net\.exe|\\certutil\.exe)\Z</field>
+    <description>Web server started a shell on $(Computer)</description>
+    <mitre><id>T1505.003</id><id>T1190</id></mitre>
+  </rule>
+  <rule id="101940" level="14">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="CommandLine" type="pcre2">(?is)vssadmin</field>
+    <field name="CommandLine" type="pcre2">(?is)delete</field>
+    <field name="CommandLine" type="pcre2">(?is)shadows</field>
+    <description>Shadow copies or backups deleted on $(Computer)</description>
+    <mitre><id>T1490</id></mitre>
+  </rule>
+  <rule id="101941" level="14">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="CommandLine" type="pcre2">(?is)shadowcopy</field>
+    <field name="CommandLine" type="pcre2">(?is)delete</field>
+    <description>Shadow copies or backups deleted on $(Computer)</description>
+    <mitre><id>T1490</id></mitre>
+  </rule>
+  <rule id="101942" level="14">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="CommandLine" type="pcre2">(?is)bcdedit</field>
+    <field name="CommandLine" type="pcre2">(?is)recoveryenabled</field>
+    <field name="CommandLine" type="pcre2">(?is)no</field>
+    <description>Shadow copies or backups deleted on $(Computer)</description>
+    <mitre><id>T1490</id></mitre>
+  </rule>
+  <rule id="101943" level="14">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="CommandLine" type="pcre2">(?is)wbadmin</field>
+    <field name="CommandLine" type="pcre2">(?is)delete</field>
+    <field name="CommandLine" type="pcre2">(?is)catalog</field>
+    <description>Shadow copies or backups deleted on $(Computer)</description>
+    <mitre><id>T1490</id></mitre>
+  </rule>
+  <rule id="101944" level="14">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="CommandLine" type="pcre2">(?is)vssadmin</field>
+    <field name="CommandLine" type="pcre2">(?is)delete</field>
+    <field name="CommandLine" type="pcre2">(?is)shadows</field>
+    <description>Shadow copies or backups deleted on $(Computer)</description>
+    <mitre><id>T1490</id></mitre>
+  </rule>
+  <rule id="101945" level="14">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="CommandLine" type="pcre2">(?is)shadowcopy</field>
+    <field name="CommandLine" type="pcre2">(?is)delete</field>
+    <description>Shadow copies or backups deleted on $(Computer)</description>
+    <mitre><id>T1490</id></mitre>
+  </rule>
+  <rule id="101946" level="14">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="CommandLine" type="pcre2">(?is)bcdedit</field>
+    <field name="CommandLine" type="pcre2">(?is)recoveryenabled</field>
+    <field name="CommandLine" type="pcre2">(?is)no</field>
+    <description>Shadow copies or backups deleted on $(Computer)</description>
+    <mitre><id>T1490</id></mitre>
+  </rule>
+  <rule id="101947" level="14">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="CommandLine" type="pcre2">(?is)wbadmin</field>
+    <field name="CommandLine" type="pcre2">(?is)delete</field>
+    <field name="CommandLine" type="pcre2">(?is)catalog</field>
+    <description>Shadow copies or backups deleted on $(Computer)</description>
+    <mitre><id>T1490</id></mitre>
+  </rule>
+  <rule id="101020" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\powershell\.exe|\\pwsh\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:\ \-enc\ |\ \-encodedcommand\ |\ \-ec\ )</field>
+    <field name="ParentImage" type="pcre2" negate="yes">(?is)(?:\\ccmexec\.exe)\Z</field>
+    <description>Encoded PowerShell command on $(Computer)</description>
+    <mitre><id>T1059.001</id></mitre>
+  </rule>
+  <rule id="101021" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\powershell\.exe|\\pwsh\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:\ \-enc\ |\ \-encodedcommand\ |\ \-ec\ )</field>
+    <field name="ParentImage" type="pcre2" negate="yes">(?is)(?:\\ccmexec\.exe)\Z</field>
+    <description>Encoded PowerShell command on $(Computer)</description>
+    <mitre><id>T1059.001</id></mitre>
+  </rule>
+  <rule id="101040" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\powershell\.exe|\\pwsh\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:\ \-nop|\ \-noprofile)</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:\ \-w\ 1|\ \-w\ hidden|\ \-window\ hidden|\ \-windowstyle\ hidden)</field>
+    <description>PowerShell with no profile and a hidden window on $(Computer)</description>
+    <mitre><id>T1059.001</id></mitre>
+  </rule>
+  <rule id="101041" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\powershell\.exe|\\pwsh\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:\ \-nop|\ \-noprofile)</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:\ \-w\ 1|\ \-w\ hidden|\ \-window\ hidden|\ \-windowstyle\ hidden)</field>
+    <description>PowerShell with no profile and a hidden window on $(Computer)</description>
+    <mitre><id>T1059.001</id></mitre>
+  </rule>
+  <rule id="101060" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:10)$</field>
+    <field name="TargetImage" type="pcre2">(?is)(?:\\lsass\.exe)\Z</field>
+    <field name="GrantedAccess" type="pcre2">(?is)^(?:0x1fffff|0x1010|0x1038|0x1438|0x143a|0x40|0x1f0fff|0x1f1fff|0x1f3fff)\Z</field>
+    <field name="SourceImage" type="pcre2" negate="yes">(?is)(?:\\csrss\.exe|\\wininit\.exe|\\MsMpEng\.exe|\\wmiprvse\.exe|\\CollectGuestLogs\.exe|\\services\.exe|\\svchost\.exe|\\msiexec\.exe)\Z</field>
+    <description>Program read the memory of LSASS on $(Computer)</description>
+    <mitre><id>T1003.001</id></mitre>
+  </rule>
+  <rule id="101100" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\reg\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:\ save\ |\ export\ )</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:\\sam|\\system|\\security)</field>
+    <description>Copy of the SAM, SYSTEM or NTDS credential store on $(Computer)</description>
+    <mitre><id>T1003.002</id><id>T1003.003</id></mitre>
+  </rule>
+  <rule id="101101" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:ntds\.dit|ac\ i\ ntds)</field>
+    <description>Copy of the SAM, SYSTEM or NTDS credential store on $(Computer)</description>
+    <mitre><id>T1003.002</id><id>T1003.003</id></mitre>
+  </rule>
+  <rule id="101102" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="CommandLine" type="pcre2">(?is)create</field>
+    <field name="CommandLine" type="pcre2">(?is)shadow</field>
+    <description>Copy of the SAM, SYSTEM or NTDS credential store on $(Computer)</description>
+    <mitre><id>T1003.002</id><id>T1003.003</id></mitre>
+  </rule>
+  <rule id="101103" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:config\\SAM|config/SAM|config\\SYSTEM|config/SYSTEM|config\\SECURITY|config/SECURITY)</field>
+    <field name="CommandLine" type="pcre2" negate="yes">(?is)(?:config\\systemprofile)</field>
+    <description>Copy of the SAM, SYSTEM or NTDS credential store on $(Computer)</description>
+    <mitre><id>T1003.002</id><id>T1003.003</id></mitre>
+  </rule>
+  <rule id="101104" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\reg\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:\ save\ |\ export\ )</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:\\sam|\\system|\\security)</field>
+    <description>Copy of the SAM, SYSTEM or NTDS credential store on $(Computer)</description>
+    <mitre><id>T1003.002</id><id>T1003.003</id></mitre>
+  </rule>
+  <rule id="101105" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:ntds\.dit|ac\ i\ ntds)</field>
+    <description>Copy of the SAM, SYSTEM or NTDS credential store on $(Computer)</description>
+    <mitre><id>T1003.002</id><id>T1003.003</id></mitre>
+  </rule>
+  <rule id="101106" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="CommandLine" type="pcre2">(?is)create</field>
+    <field name="CommandLine" type="pcre2">(?is)shadow</field>
+    <description>Copy of the SAM, SYSTEM or NTDS credential store on $(Computer)</description>
+    <mitre><id>T1003.002</id><id>T1003.003</id></mitre>
+  </rule>
+  <rule id="101107" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:config\\SAM|config/SAM|config\\SYSTEM|config/SYSTEM|config\\SECURITY|config/SECURITY)</field>
+    <field name="CommandLine" type="pcre2" negate="yes">(?is)(?:config\\systemprofile)</field>
+    <description>Copy of the SAM, SYSTEM or NTDS credential store on $(Computer)</description>
+    <mitre><id>T1003.002</id><id>T1003.003</id></mitre>
+  </rule>
+  <rule id="101140" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:8)$</field>
+    <field name="TargetImage" type="pcre2">(?is)(?:\\)</field>
+    <field name="SourceImage" type="pcre2" negate="yes">(?is)(?:\\csrss\.exe|\\dwm\.exe|\\wininit\.exe|\\winlogon\.exe|\\services\.exe|\\svchost\.exe|\\wmiprvse\.exe|\\MsMpEng\.exe)\Z</field>
+    <description>Code injected into another process on $(Computer)</description>
+    <mitre><id>T1055</id></mitre>
+  </rule>
+  <rule id="101160" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\mshta\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:javascript:|vbscript:|http:|https:|\.sct|\.hta)</field>
+    <description>mshta ran a script from the command line on $(Computer)</description>
+    <mitre><id>T1218.005</id></mitre>
+  </rule>
+  <rule id="101161" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\mshta\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:javascript:|vbscript:|http:|https:|\.sct|\.hta)</field>
+    <description>mshta ran a script from the command line on $(Computer)</description>
+    <mitre><id>T1218.005</id></mitre>
+  </rule>
+  <rule id="101180" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\cmstp\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:/s|/au)</field>
+    <description>cmstp installed a connection profile silently on $(Computer)</description>
+    <mitre><id>T1218.003</id></mitre>
+  </rule>
+  <rule id="101181" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\cmstp\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:/s|/au)</field>
+    <description>cmstp installed a connection profile silently on $(Computer)</description>
+    <mitre><id>T1218.003</id></mitre>
+  </rule>
+  <rule id="101200" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\installutil\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:/logfile=\ |/u\ |/uninstall)</field>
+    <description>InstallUtil ran code from a file on $(Computer)</description>
+    <mitre><id>T1218.004</id></mitre>
+  </rule>
+  <rule id="101201" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\installutil\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:/logfile=\ |/u\ |/uninstall)</field>
+    <description>InstallUtil ran code from a file on $(Computer)</description>
+    <mitre><id>T1218.004</id></mitre>
+  </rule>
+  <rule id="101220" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:\.cpl)</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:\\ProgramData\\|\\Users\\|\\Temp\\)</field>
+    <description>Control panel item run from a writable folder on $(Computer)</description>
+    <mitre><id>T1218.002</id></mitre>
+  </rule>
+  <rule id="101221" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:\.cpl)</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:\\ProgramData\\|\\Users\\|\\Temp\\)</field>
+    <description>Control panel item run from a writable folder on $(Computer)</description>
+    <mitre><id>T1218.002</id></mitre>
+  </rule>
+  <rule id="101240" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\register\-cimprovider\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:\-path)</field>
+    <description>Register-CimProvider loaded a library on $(Computer)</description>
+    <mitre><id>T1218</id></mitre>
+  </rule>
+  <rule id="101241" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\register\-cimprovider\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:\-path)</field>
+    <description>Register-CimProvider loaded a library on $(Computer)</description>
+    <mitre><id>T1218</id></mitre>
+  </rule>
+  <rule id="101260" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\wmic\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)format:</field>
+    <field name="CommandLine" type="pcre2">(?is)http</field>
+    <description>wmic loaded a remote stylesheet on $(Computer)</description>
+    <mitre><id>T1220</id></mitre>
+  </rule>
+  <rule id="101261" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\wmic\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)format:</field>
+    <field name="CommandLine" type="pcre2">(?is)http</field>
+    <description>wmic loaded a remote stylesheet on $(Computer)</description>
+    <mitre><id>T1220</id></mitre>
+  </rule>
+  <rule id="101300" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:12|13|14)$</field>
+    <field name="TargetObject" type="pcre2">(?is)(?:\\Services\\EventLog\\Start)\Z</field>
+    <field name="Details" type="pcre2">(?is)(?:0x00000004)</field>
+    <description>Windows event logging switched off in the registry on $(Computer)</description>
+    <mitre><id>T1562.002</id></mitre>
+  </rule>
+  <rule id="101301" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:12|13|14)$</field>
+    <field name="TargetObject" type="pcre2">(?is)(?:\\Control\\MiniNt)</field>
+    <description>Windows event logging switched off in the registry on $(Computer)</description>
+    <mitre><id>T1562.002</id></mitre>
+  </rule>
+  <rule id="101302" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:12|13|14)$</field>
+    <field name="TargetObject" type="pcre2">(?is)(?:\\ProcessCreationIncludeCmdLine_Enabled)\Z</field>
+    <field name="Details" type="pcre2">(?is)(?:0x00000000)</field>
+    <description>Windows event logging switched off in the registry on $(Computer)</description>
+    <mitre><id>T1562.002</id></mitre>
+  </rule>
+  <rule id="101320" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:add\ |New\-Item|Set\-ItemProperty|New\-ItemProperty|Set\-Service)</field>
+    <field name="CommandLine" type="pcre2">(?is)\\Services\\EventLog</field>
+    <field name="CommandLine" type="pcre2">(?is)Start</field>
+    <description>Command that switches off event logging on $(Computer)</description>
+    <mitre><id>T1562.002</id></mitre>
+  </rule>
+  <rule id="101321" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:add\ |New\-Item|Set\-ItemProperty|New\-ItemProperty|Set\-Service)</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:\\Control\\MiniNt)</field>
+    <description>Command that switches off event logging on $(Computer)</description>
+    <mitre><id>T1562.002</id></mitre>
+  </rule>
+  <rule id="101322" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:add\ |New\-Item|Set\-ItemProperty|New\-ItemProperty|Set\-Service)</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:ProcessCreationIncludeCmdLine_Enabled)</field>
+    <description>Command that switches off event logging on $(Computer)</description>
+    <mitre><id>T1562.002</id></mitre>
+  </rule>
+  <rule id="101323" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:add\ |New\-Item|Set\-ItemProperty|New\-ItemProperty|Set\-Service)</field>
+    <field name="CommandLine" type="pcre2">(?is)\\Services\\EventLog</field>
+    <field name="CommandLine" type="pcre2">(?is)Start</field>
+    <description>Command that switches off event logging on $(Computer)</description>
+    <mitre><id>T1562.002</id></mitre>
+  </rule>
+  <rule id="101324" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:add\ |New\-Item|Set\-ItemProperty|New\-ItemProperty|Set\-Service)</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:\\Control\\MiniNt)</field>
+    <description>Command that switches off event logging on $(Computer)</description>
+    <mitre><id>T1562.002</id></mitre>
+  </rule>
+  <rule id="101325" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:add\ |New\-Item|Set\-ItemProperty|New\-ItemProperty|Set\-Service)</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:ProcessCreationIncludeCmdLine_Enabled)</field>
+    <description>Command that switches off event logging on $(Computer)</description>
+    <mitre><id>T1562.002</id></mitre>
+  </rule>
+  <rule id="101340" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\wevtutil\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:\ cl\ |\ clear\-log\ |/logfilename|/lfn|/e:false|/enabled:false)</field>
+    <description>Event log cleared or redirected with wevtutil on $(Computer)</description>
+    <mitre><id>T1070.001</id><id>T1562.002</id></mitre>
+  </rule>
+  <rule id="101341" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\wevtutil\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:\ cl\ |\ clear\-log\ |/logfilename|/lfn|/e:false|/enabled:false)</field>
+    <description>Event log cleared or redirected with wevtutil on $(Computer)</description>
+    <mitre><id>T1070.001</id><id>T1562.002</id></mitre>
+  </rule>
+  <rule id="101360" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">(?is)^(?:1102)\Z</field>
+    <description>Security event log cleared on $(Computer)</description>
+    <mitre><id>T1070.001</id></mitre>
+  </rule>
+  <rule id="101420" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:19|20|21)$</field>
+    <field name="EventID" type="pcre2">(?is)^(?:20)\Z</field>
+    <field name="Destination" type="pcre2">(?is)(?:powershell|cmd|wscript|cscript|mshta|rundll32|http|\.exe|CreateObject)</field>
+    <description>WMI event subscription runs a program on $(Computer)</description>
+    <mitre><id>T1546.003</id></mitre>
+  </rule>
+  <rule id="101440" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:12|13|14)$</field>
+    <field name="TargetObject" type="pcre2">(?is)(?:\\CurrentVersion\\Run)</field>
+    <field name="Details" type="pcre2">(?is)(?:powershell|wscript|cscript|mshta|rundll32|cmd\.exe|\\Temp\\|\.vbs|\.js)</field>
+    <field name="Details" type="pcre2" negate="yes">(?is)(?:/c\ rmdir)</field>
+    <description>Autostart entry that runs a script on $(Computer)</description>
+    <mitre><id>T1547.001</id></mitre>
+  </rule>
+  <rule id="101460" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\schtasks\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:/create)</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:powershell|cmd|wscript|cscript|mshta|rundll32)</field>
+    <field name="CommandLine" type="pcre2" negate="yes">(?is)(?:/xml)</field>
+    <description>Scheduled task created to run a shell or script on $(Computer)</description>
+    <mitre><id>T1053.005</id></mitre>
+  </rule>
+  <rule id="101461" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\schtasks\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:/create)</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:powershell|cmd|wscript|cscript|mshta|rundll32)</field>
+    <field name="CommandLine" type="pcre2" negate="yes">(?is)(?:/xml)</field>
+    <description>Scheduled task created to run a shell or script on $(Computer)</description>
+    <mitre><id>T1053.005</id></mitre>
+  </rule>
+  <rule id="101480" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="ParentImage" type="pcre2">(?is)(?:\\wmiprvse\.exe)\Z</field>
+    <field name="Image" type="pcre2">(?is)(?:\\powershell\.exe|\\pwsh\.exe|\\cmd\.exe|\\whoami\.exe|\\net\.exe|\\mshta\.exe|\\rundll32\.exe|\\regsvr32\.exe|\\wscript\.exe|\\cscript\.exe|\\certutil\.exe|\\bitsadmin\.exe)\Z</field>
+    <description>Shell started through WMI on $(Computer)</description>
+    <mitre><id>T1047</id></mitre>
+  </rule>
+  <rule id="101481" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="ParentImage" type="pcre2">(?is)(?:\\wmiprvse\.exe)\Z</field>
+    <field name="Image" type="pcre2">(?is)(?:\\powershell\.exe|\\pwsh\.exe|\\cmd\.exe|\\whoami\.exe|\\net\.exe|\\mshta\.exe|\\rundll32\.exe|\\regsvr32\.exe|\\wscript\.exe|\\cscript\.exe|\\certutil\.exe|\\bitsadmin\.exe)\Z</field>
+    <description>Shell started through WMI on $(Computer)</description>
+    <mitre><id>T1047</id></mitre>
+  </rule>
+  <rule id="101520" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="ParentImage" type="pcre2">(?is)(?:\\wscript\.exe|\\cscript\.exe|\\mshta\.exe)\Z</field>
+    <field name="Image" type="pcre2">(?is)(?:\\powershell\.exe|\\pwsh\.exe|\\cmd\.exe)\Z</field>
+    <description>Script file started a shell on $(Computer)</description>
+    <mitre><id>T1059.005</id></mitre>
+  </rule>
+  <rule id="101521" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="ParentImage" type="pcre2">(?is)(?:\\wscript\.exe|\\cscript\.exe|\\mshta\.exe)\Z</field>
+    <field name="Image" type="pcre2">(?is)(?:\\powershell\.exe|\\pwsh\.exe|\\cmd\.exe)\Z</field>
+    <description>Script file started a shell on $(Computer)</description>
+    <mitre><id>T1059.005</id></mitre>
+  </rule>
+  <rule id="101540" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="ParentImage" type="pcre2">(?is)(?:\\msbuild\.exe)\Z</field>
+    <field name="Image" type="pcre2">(?is)(?:\\powershell\.exe|\\pwsh\.exe|\\cmd\.exe)\Z</field>
+    <description>MSBuild started a shell on $(Computer)</description>
+    <mitre><id>T1127.001</id></mitre>
+  </rule>
+  <rule id="101541" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="ParentImage" type="pcre2">(?is)(?:\\msbuild\.exe)\Z</field>
+    <field name="Image" type="pcre2">(?is)(?:\\powershell\.exe|\\pwsh\.exe|\\cmd\.exe)\Z</field>
+    <description>MSBuild started a shell on $(Computer)</description>
+    <mitre><id>T1127.001</id></mitre>
+  </rule>
+  <rule id="101560" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="ParentImage" type="pcre2">(?is)(?:\\dllhost\.exe)\Z</field>
+    <field name="Image" type="pcre2">(?is)(?:\\powershell\.exe|\\pwsh\.exe|\\cmd\.exe)\Z</field>
+    <description>Shell started by an elevated COM object on $(Computer)</description>
+    <mitre><id>T1548.002</id></mitre>
+  </rule>
+  <rule id="101561" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="ParentImage" type="pcre2">(?is)(?:\\dllhost\.exe)\Z</field>
+    <field name="Image" type="pcre2">(?is)(?:\\powershell\.exe|\\pwsh\.exe|\\cmd\.exe)\Z</field>
+    <description>Shell started by an elevated COM object on $(Computer)</description>
+    <mitre><id>T1548.002</id></mitre>
+  </rule>
+  <rule id="101660" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:mimikatz|sekurlsa|lsadump|rubeus|dumpert|purplesharp|sharpview|sharphound|bloodhound|seatbelt|cobaltstrike)</field>
+    <description>Known attack tool on the command line on $(Computer)</description>
+    <mitre><id>T1588.002</id></mitre>
+  </rule>
+  <rule id="101661" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:mimikatz|sekurlsa|lsadump|rubeus|dumpert|purplesharp|sharpview|sharphound|bloodhound|seatbelt|cobaltstrike)</field>
+    <description>Known attack tool on the command line on $(Computer)</description>
+    <mitre><id>T1588.002</id></mitre>
+  </rule>
+  <rule id="101680" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^PowerShell$</field>
+    <field name="EventID" type="pcre2">^(?:4103)$</field>
+    <field name="Payload" type="pcre2">(?is)(?:Invoke\-Mimikatz|sekurlsa::|lsadump::|Invoke\-DcSync|Invoke\-NinjaCopy|Invoke\-PSInject|Invoke\-ReflectivePEInjection|Invoke\-SMBExec|Invoke\-UserImpersonation|Invoke\-Kerberoast|Invoke\-BloodHound|Get\-DomainUser|Get\-DomainSearcher|Get\-DomainObject|Invoke\-ExecuteMSBuild|VirtualAlloc)</field>
+    <description>Attack toolkit used in PowerShell on $(Computer)</description>
+    <mitre><id>T1059.001</id></mitre>
+  </rule>
+  <rule id="101700" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^PowerShell$</field>
+    <field name="EventID" type="pcre2">^(?:4104)$</field>
+    <field name="ScriptBlockText" type="pcre2">(?is)(?:Invoke\-Mimikatz|sekurlsa::|lsadump::|Invoke\-DcSync|Invoke\-NinjaCopy|Invoke\-PSInject|Invoke\-ReflectivePEInjection|Invoke\-SMBExec|Invoke\-UserImpersonation|Invoke\-Kerberoast|Invoke\-BloodHound|Get\-DomainUser|Get\-DomainSearcher|Get\-DomainObject|Invoke\-ExecuteMSBuild|VirtualAlloc|AmsiUtils|cachedGroupPolicySettings)</field>
+    <description>Attack toolkit in a PowerShell script on $(Computer)</description>
+    <mitre><id>T1059.001</id><id>T1562.002</id></mitre>
+  </rule>
+  <rule id="101720" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">(?is)^(?:5145)\Z</field>
+    <field name="ShareName" type="pcre2">(?is)(?:\\C\$|\\ADMIN\$)\Z</field>
+    <field name="RelativeTargetName" type="pcre2">(?is)(?:\.exe|\.dll|\.sys|\.ps1|\.bat)\Z</field>
+    <field name="AccessList" type="pcre2">(?is)(?:%%4417)</field>
+    <description>Program written to an administrative share on $(Computer)</description>
+    <mitre><id>T1021.002</id><id>T1570</id></mitre>
+  </rule>
+  <rule id="101740" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\bitsadmin\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:/transfer|/addfile|/setnotifycmdline)</field>
+    <description>File downloaded with bitsadmin on $(Computer)</description>
+    <mitre><id>T1197</id><id>T1105</id></mitre>
+  </rule>
+  <rule id="101741" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\bitsadmin\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:/transfer|/addfile|/setnotifycmdline)</field>
+    <description>File downloaded with bitsadmin on $(Computer)</description>
+    <mitre><id>T1197</id><id>T1105</id></mitre>
+  </rule>
+  <rule id="101760" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\certutil\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:urlcache|verifyctl|\-decode|/decode|\-encode|/encode)</field>
+    <description>File downloaded or decoded with certutil on $(Computer)</description>
+    <mitre><id>T1105</id><id>T1140</id></mitre>
+  </rule>
+  <rule id="101761" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\certutil\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:urlcache|verifyctl|\-decode|/decode|\-encode|/encode)</field>
+    <description>File downloaded or decoded with certutil on $(Computer)</description>
+    <mitre><id>T1105</id><id>T1140</id></mitre>
+  </rule>
+  <rule id="101780" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="CommandLine" type="pcre2">(?is)wuauclt</field>
+    <field name="CommandLine" type="pcre2">(?is)/UpdateDeploymentProvider</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:\\ProgramData\\|\\Users\\|\\Temp\\)</field>
+    <description>Windows Update client loaded a foreign library on $(Computer)</description>
+    <mitre><id>T1218</id></mitre>
+  </rule>
+  <rule id="101781" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="CommandLine" type="pcre2">(?is)wuauclt</field>
+    <field name="CommandLine" type="pcre2">(?is)/UpdateDeploymentProvider</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:\\ProgramData\\|\\Users\\|\\Temp\\)</field>
+    <description>Windows Update client loaded a foreign library on $(Computer)</description>
+    <mitre><id>T1218</id></mitre>
+  </rule>
+  <rule id="101800" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="ParentImage" type="pcre2">(?is)(?:\\hh\.exe)\Z</field>
+    <field name="Image" type="pcre2">(?is)(?:\\powershell\.exe|\\pwsh\.exe|\\cmd\.exe|\\mshta\.exe|\\wscript\.exe|\\cscript\.exe|\\rundll32\.exe)\Z</field>
+    <description>Help file started a shell on $(Computer)</description>
+    <mitre><id>T1218.001</id></mitre>
+  </rule>
+  <rule id="101801" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="ParentImage" type="pcre2">(?is)(?:\\hh\.exe)\Z</field>
+    <field name="Image" type="pcre2">(?is)(?:\\powershell\.exe|\\pwsh\.exe|\\cmd\.exe|\\mshta\.exe|\\wscript\.exe|\\cscript\.exe|\\rundll32\.exe)\Z</field>
+    <description>Help file started a shell on $(Computer)</description>
+    <mitre><id>T1218.001</id></mitre>
+  </rule>
+  <rule id="101820" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\regsvr32\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:scrobj|/i:http|\.sct)</field>
+    <description>regsvr32 loaded a remote script on $(Computer)</description>
+    <mitre><id>T1218.010</id></mitre>
+  </rule>
+  <rule id="101821" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\regsvr32\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:scrobj|/i:http|\.sct)</field>
+    <description>regsvr32 loaded a remote script on $(Computer)</description>
+    <mitre><id>T1218.010</id></mitre>
+  </rule>
+  <rule id="101840" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\rundll32\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:javascript:|vbscript:|url\.dll|ieadvpack|advpack\.dll|zipfldr\.dll|pcwutl\.dll|http:|https:)</field>
+    <description>rundll32 ran a script or a file from the web on $(Computer)</description>
+    <mitre><id>T1218.011</id></mitre>
+  </rule>
+  <rule id="101841" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\rundll32\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:javascript:|vbscript:|url\.dll|ieadvpack|advpack\.dll|zipfldr\.dll|pcwutl\.dll|http:|https:)</field>
+    <description>rundll32 ran a script or a file from the web on $(Computer)</description>
+    <mitre><id>T1218.011</id></mitre>
+  </rule>
+  <rule id="101860" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\auditpol\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:/clear|/remove|disable)</field>
+    <description>Audit policy cleared or switched off on $(Computer)</description>
+    <mitre><id>T1562.002</id></mitre>
+  </rule>
+  <rule id="101861" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\auditpol\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:/clear|/remove|disable)</field>
+    <description>Audit policy cleared or switched off on $(Computer)</description>
+    <mitre><id>T1562.002</id></mitre>
+  </rule>
+  <rule id="101880" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:DisableRealtimeMonitoring|DisableBehaviorMonitoring|DisableIOAVProtection|Add\-MpPreference|DisableAntiSpyware)</field>
+    <description>Microsoft Defender switched off or given an exclusion on $(Computer)</description>
+    <mitre><id>T1562.001</id></mitre>
+  </rule>
+  <rule id="101881" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="CommandLine" type="pcre2">(?is)stop</field>
+    <field name="CommandLine" type="pcre2">(?is)WinDefend</field>
+    <description>Microsoft Defender switched off or given an exclusion on $(Computer)</description>
+    <mitre><id>T1562.001</id></mitre>
+  </rule>
+  <rule id="101882" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:DisableRealtimeMonitoring|DisableBehaviorMonitoring|DisableIOAVProtection|Add\-MpPreference|DisableAntiSpyware)</field>
+    <description>Microsoft Defender switched off or given an exclusion on $(Computer)</description>
+    <mitre><id>T1562.001</id></mitre>
+  </rule>
+  <rule id="101883" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="CommandLine" type="pcre2">(?is)stop</field>
+    <field name="CommandLine" type="pcre2">(?is)WinDefend</field>
+    <description>Microsoft Defender switched off or given an exclusion on $(Computer)</description>
+    <mitre><id>T1562.001</id></mitre>
+  </rule>
+  <rule id="101920" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="ParentImage" type="pcre2">(?is)(?:\\winword\.exe|\\excel\.exe|\\powerpnt\.exe|\\outlook\.exe|\\mspub\.exe)\Z</field>
+    <field name="Image" type="pcre2">(?is)(?:\\powershell\.exe|\\pwsh\.exe|\\cmd\.exe|\\wscript\.exe|\\cscript\.exe|\\mshta\.exe|\\rundll32\.exe|\\regsvr32\.exe|\\certutil\.exe)\Z</field>
+    <description>Office program started a shell on $(Computer)</description>
+    <mitre><id>T1204.002</id><id>T1566.001</id></mitre>
+  </rule>
+  <rule id="101921" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="ParentImage" type="pcre2">(?is)(?:\\winword\.exe|\\excel\.exe|\\powerpnt\.exe|\\outlook\.exe|\\mspub\.exe)\Z</field>
+    <field name="Image" type="pcre2">(?is)(?:\\powershell\.exe|\\pwsh\.exe|\\cmd\.exe|\\wscript\.exe|\\cscript\.exe|\\mshta\.exe|\\rundll32\.exe|\\regsvr32\.exe|\\certutil\.exe)\Z</field>
+    <description>Office program started a shell on $(Computer)</description>
+    <mitre><id>T1204.002</id><id>T1566.001</id></mitre>
+  </rule>
+  <rule id="101980" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\scrcons\.exe)\Z</field>
+    <description>WMI script consumer started on $(Computer)</description>
+    <mitre><id>T1546.003</id><id>T1047</id></mitre>
+  </rule>
+  <rule id="101981" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\scrcons\.exe)\Z</field>
+    <description>WMI script consumer started on $(Computer)</description>
+    <mitre><id>T1546.003</id><id>T1047</id></mitre>
+  </rule>
+  <rule id="102000" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:12|13|14)$</field>
+    <field name="TargetObject" type="pcre2">(?is)(?:\\Environment\\UserInitMprLogonScript)\Z</field>
+    <field name="EventType" type="pcre2">(?is)^(?:SetValue)\Z</field>
+    <description>Logon script set in the registry on $(Computer)</description>
+    <mitre><id>T1037.001</id></mitre>
+  </rule>
+  <rule id="102020" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:12|13|14)$</field>
+    <field name="TargetObject" type="pcre2">(?is)(?:\\WDigest\\UseLogonCredential)\Z</field>
+    <field name="Details" type="pcre2">(?is)^(?:1|DWORD\ \(0x00000001\))\Z</field>
+    <description>Login protection weakened in the registry on $(Computer)</description>
+    <mitre><id>T1112</id></mitre>
+  </rule>
+  <rule id="102021" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:12|13|14)$</field>
+    <field name="TargetObject" type="pcre2">(?is)(?:\\Lsa\\LMCompatibilityLevel)\Z</field>
+    <field name="Details" type="pcre2">(?is)^(?:0|1|2|DWORD\ \(0x00000000\)|DWORD\ \(0x00000001\)|DWORD\ \(0x00000002\))\Z</field>
+    <description>Login protection weakened in the registry on $(Computer)</description>
+    <mitre><id>T1112</id></mitre>
+  </rule>
+  <rule id="102060" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:12|13|14)$</field>
+    <field name="TargetObject" type="pcre2">(?is)(?:\\ms\-settings\\shell\\open\\command|\\mscfile\\shell\\open\\command|\\exefile\\shell\\runas\\command|\\Folder\\shell\\open\\command|\\Environment\\windir)</field>
+    <field name="EventType" type="pcre2">(?is)^(?:SetValue)\Z</field>
+    <description>Registry change that bypasses User Account Control on $(Computer)</description>
+    <mitre><id>T1548.002</id></mitre>
+  </rule>
+  <rule id="102080" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:12|13|14)$</field>
+    <field name="TargetObject" type="pcre2">(?is)(?:\\Image\ File\ Execution\ Options\\|\\SilentProcessExit\\)</field>
+    <field name="TargetObject" type="pcre2">(?is)(?:\\Debugger|\\MonitorProcess)\Z</field>
+    <description>Debugger set for a Windows program on $(Computer)</description>
+    <mitre><id>T1546.008</id><id>T1546.012</id></mitre>
+  </rule>
+  <rule id="102180" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">(?is)^(?:4728|4732|4756)\Z</field>
+    <field name="TargetSid" type="pcre2">(?is)(?:\-544|\-512|\-519)\Z</field>
+    <description>Account added to an administrators group on $(Computer)</description>
+    <mitre><id>T1098</id></mitre>
+  </rule>
+  <rule id="102200" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">(?is)^(?:4769)\Z</field>
+    <field name="TicketEncryptionType" type="pcre2">(?is)^(?:0x17|0x18)\Z</field>
+    <field name="ServiceName" type="pcre2" negate="yes">(?is)(?:\$)\Z</field>
+    <field name="ServiceName" type="pcre2" negate="yes">(?is)^(?:krbtgt)\Z</field>
+    <description>Service ticket requested with weak encryption on $(Computer)</description>
+    <mitre><id>T1558.003</id></mitre>
+  </rule>
+  <rule id="102220" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">(?is)^(?:4768)\Z</field>
+    <field name="PreAuthType" type="pcre2">(?is)^(?:0)\Z</field>
+    <field name="ResultStatus" type="pcre2">(?is)^(?:0x0)\Z</field>
+    <description>Login ticket given without proof of the password on $(Computer)</description>
+    <mitre><id>T1558.004</id></mitre>
+  </rule>
+  <rule id="102240" level="12">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">(?is)^(?:4624)\Z</field>
+    <field name="LogonType" type="pcre2">(?is)^(?:9)\Z</field>
+    <field name="LogonProcessName" type="pcre2">(?is)(?:seclogo)</field>
+    <description>Login with other credentials, as Mimikatz does it on $(Computer)</description>
+    <mitre><id>T1550.002</id></mitre>
+  </rule>
+  <rule id="101280" level="8">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\netsh\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)firewall</field>
+    <field name="CommandLine" type="pcre2">(?is)add</field>
+    <field name="CommandLine" type="pcre2">(?is)allow</field>
+    <description>Firewall rule added from the command line on $(Computer)</description>
+    <mitre><id>T1562.004</id></mitre>
+  </rule>
+  <rule id="101281" level="8">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\netsh\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)firewall</field>
+    <field name="CommandLine" type="pcre2">(?is)add</field>
+    <field name="CommandLine" type="pcre2">(?is)allow</field>
+    <description>Firewall rule added from the command line on $(Computer)</description>
+    <mitre><id>T1562.004</id></mitre>
+  </rule>
+  <rule id="101500" level="8">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="ParentImage" type="pcre2">(?is)(?:\\wsmprovhost\.exe)\Z</field>
+    <description>Program started through PowerShell remoting on $(Computer)</description>
+    <mitre><id>T1021.006</id></mitre>
+  </rule>
+  <rule id="101501" level="8">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="ParentImage" type="pcre2">(?is)(?:\\wsmprovhost\.exe)\Z</field>
+    <description>Program started through PowerShell remoting on $(Computer)</description>
+    <mitre><id>T1021.006</id></mitre>
+  </rule>
+  <rule id="101600" level="8">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\sc\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:\ \\\\)</field>
+    <description>Service on another machine controlled with sc on $(Computer)</description>
+    <mitre><id>T1021.002</id><id>T1543.003</id></mitre>
+  </rule>
+  <rule id="101601" level="8">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\sc\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:\ \\\\)</field>
+    <description>Service on another machine controlled with sc on $(Computer)</description>
+    <mitre><id>T1021.002</id><id>T1543.003</id></mitre>
+  </rule>
+  <rule id="101620" level="8">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\excel\.exe|\\winword\.exe|\\powerpnt\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:/automation)</field>
+    <field name="ParentImage" type="pcre2">(?is)(?:\\svchost\.exe)\Z</field>
+    <description>Office started through DCOM on $(Computer)</description>
+    <mitre><id>T1021.003</id></mitre>
+  </rule>
+  <rule id="101621" level="8">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\excel\.exe|\\winword\.exe|\\powerpnt\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:/automation)</field>
+    <field name="ParentImage" type="pcre2">(?is)(?:\\svchost\.exe)\Z</field>
+    <description>Office started through DCOM on $(Computer)</description>
+    <mitre><id>T1021.003</id></mitre>
+  </rule>
+  <rule id="102040" level="8">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:12|13|14)$</field>
+    <field name="TargetObject" type="pcre2">(?is)(?:\\Terminal\ Server\\fDenyTSConnections)\Z</field>
+    <field name="Details" type="pcre2">(?is)^(?:0|DWORD\ \(0x00000000\))\Z</field>
+    <description>Remote Desktop switched on in the registry on $(Computer)</description>
+    <mitre><id>T1021.001</id><id>T1112</id></mitre>
+  </rule>
+  <rule id="102120" level="8">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:11)$</field>
+    <field name="TargetFilename" type="pcre2">(?is)(?:\\Start\ Menu\\Programs\\Startup\\)</field>
+    <field name="TargetFilename" type="pcre2">(?is)(?:\.bat|\.cmd|\.vbs|\.js|\.ps1|\.exe|\.hta|\.lnk)\Z</field>
+    <description>Script or program placed in a Startup folder on $(Computer)</description>
+    <mitre><id>T1547.001</id></mitre>
+  </rule>
+  <rule id="102140" level="8">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">(?is)^(?:4698)\Z</field>
+    <field name="TaskContent" type="pcre2">(?is)(?:powershell|cmd\.exe|mshta|wscript|cscript|rundll32)</field>
+    <description>Scheduled task created or changed to run a shell on $(Computer)</description>
+    <mitre><id>T1053.005</id></mitre>
+  </rule>
+  <rule id="102141" level="8">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">(?is)^(?:4702)\Z</field>
+    <field name="TaskContentNew" type="pcre2">(?is)(?:powershell|cmd\.exe|mshta|wscript|cscript)</field>
+    <description>Scheduled task created or changed to run a shell on $(Computer)</description>
+    <mitre><id>T1053.005</id></mitre>
+  </rule>
+  <rule id="102160" level="8">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">(?is)^(?:4720)\Z</field>
+    <description>User account created on $(Computer)</description>
+    <mitre><id>T1136.001</id></mitre>
+  </rule>
+  <rule id="101580" level="5">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\net\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:\ user|\ localgroup|\ group)</field>
+    <description>Accounts or administrators listed with net on $(Computer)</description>
+    <mitre><id>T1087.001</id><id>T1087.002</id><id>T1069.001</id></mitre>
+  </rule>
+  <rule id="101581" level="5">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\net\.exe)\Z</field>
+    <field name="CommandLine" type="pcre2">(?is)(?:\ user|\ localgroup|\ group)</field>
+    <description>Accounts or administrators listed with net on $(Computer)</description>
+    <mitre><id>T1087.001</id><id>T1087.002</id><id>T1069.001</id></mitre>
+  </rule>
+  <rule id="101960" level="5">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:1)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\whoami\.exe)\Z</field>
+    <description>whoami was run on $(Computer)</description>
+    <mitre><id>T1033</id></mitre>
+  </rule>
+  <rule id="101961" level="5">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">^(?:4688)$</field>
+    <field name="Image" type="pcre2">(?is)(?:\\whoami\.exe)\Z</field>
+    <description>whoami was run on $(Computer)</description>
+    <mitre><id>T1033</id></mitre>
+  </rule>
+  <rule id="102100" level="5">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Sysmon$</field>
+    <field name="EventID" type="pcre2">^(?:12|13|14)$</field>
+    <field name="TargetObject" type="pcre2">(?is)\\ConsentStore\\microphone\\NonPackaged</field>
+    <field name="TargetObject" type="pcre2">(?is)LastUsedTimeStart</field>
+    <description>Program outside the Windows store used the microphone on $(Computer)</description>
+    <mitre><id>T1123</id></mitre>
+  </rule>
+  <rule id="102260" level="5">
+    <if_sid>101000</if_sid>
+    <field name="Channel" type="pcre2">^Security$</field>
+    <field name="EventID" type="pcre2">(?is)^(?:5145)\Z</field>
+    <field name="RelativeTargetName" type="pcre2">(?is)^(?:svcctl)\Z</field>
+    <field name="SubjectUserName" type="pcre2" negate="yes">(?is)(?:\$)\Z</field>
+    <description>Service manager opened over the network by a user on $(Computer)</description>
+    <mitre><id>T1021.002</id><id>T1569.002</id></mitre>
+  </rule>
+</group>

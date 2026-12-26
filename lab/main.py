@@ -14,7 +14,9 @@ import urllib.request
 import cef
 import certs
 import evidence
+import replay
 import shift
+import sigma
 
 USAGE = """usage: docker compose run --rm lab COMMAND [NUMBER]
 
@@ -25,6 +27,10 @@ USAGE = """usage: docker compose run --rm lab COMMAND [NUMBER]
   grade N           mark the tickets in work/shift-N/tickets.csv
   evidence N        create disk image N for the forensics station
   grade-evidence N  mark work/evidence-N/answers.csv
+  replay NAME       send a recorded real attack to the SIEM (no name: list them)
+  rules             compile detections/sigma for Wazuh
+  check-rules       check that the SIEM applies the rules exactly as the benchmark does
+  benchmark PART    measure the rules: tune, test or fresh (downloads 0.2 to 0.3 GB, needs 4 GB of disk)
   tools             a shell with sleuthkit (fls, icat, istat) and file, in /work
 
 N is any number; each gives a different set of cases, and the same number always gives the same set."""
@@ -83,7 +89,8 @@ def search(body):
 
 def queue(window):
     return [h["_source"] for h in search({"size": 5000, "sort": ["timestamp"], "query": {"bool": {"filter": [
-        {"range": {"rule.level": {"gte": shift.QUEUE}}}, {"prefix": {"location": LOGS}}, {"range": {"timestamp": {"gte": window}}}]}}})]
+        {"range": {"rule.level": {"gte": shift.QUEUE}}}, {"prefix": {"location": LOGS}}, {"range": {"timestamp": {"gte": window}}}],
+        "must_not": [{"term": {"location": replay.LOG}}]}}})]
 
 
 def export_cef(n):
@@ -142,11 +149,21 @@ def make_evidence(n):
 
 def main(args):
     if args == ["setup"]:
-        for name in ("auth.log", "events.json", "web-access.log"):  # the SIEM only watches files it finds at start
+        for name in ("auth.log", "events.json", "web-access.log", "windows.json"):  # the SIEM only watches files it finds at start
             open(f"{LOGS}/{name}", "a").close()
         return certs.create("/certs")
     if args == ["sources"]:
         return sources()
+    if args == ["rules"]:
+        rules = sigma.load()
+        sigma.RULES.parent.joinpath("wazuh/windows_rules.xml").write_text(sigma.to_wazuh(rules))
+        return print(f"Compiled {len(rules)} rules. Load them with: docker compose restart wazuh.manager")
+    if args[:1] == ["check-rules"]:
+        return 0 if replay.check(search, *args[1:]) else 1
+    if args[:1] == ["replay"]:
+        return replay.hunt(args[1] if len(args) > 1 else "")
+    if args[:1] == ["benchmark"] and args[1:] in (["tune"], ["test"], ["fresh"]):
+        return subprocess.call([sys.executable, "/lab/benchmark.py", args[1]])
     if args == ["tools"]:
         return subprocess.call(["sh"], cwd="/work")
     if len(args) != 2 or not args[1].isdigit():

@@ -3,6 +3,22 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  detections:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q sigma-cli==4.2.0 pysigma-backend-splunk==3.3.0 pysigma-pipeline-sysmon==3.1.0
+      - name: Rules follow the Sigma standard
+        run: sigma check --fail-on-error --fail-on-issues detections/sigma
+      - name: Splunk searches, figures and tables are up to date
+        run: |
+          sh detections/splunk/build.sh
+          python lab/figures.py
+          git diff --exit-code
+
   lab:
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -20,6 +36,10 @@ jobs:
           docker compose logs --tail 50; exit 1
       - name: Attack the VAPT target
         run: curl -s -o /dev/null "http://127.0.0.1:3000/rest/products/search?q=x%27))%20UNION%20SELECT%201,2,3,4,5,6,7,8,9--"
+      - name: The SIEM judges real events exactly as the benchmark does
+        run: docker compose run --rm lab check-rules
+      - name: Replay a recorded attack
+        run: docker compose run --rm lab replay psexec
       - name: Every case of a shift must raise its alerts, and nothing else
         run: |
           docker compose run --rm lab shift 1

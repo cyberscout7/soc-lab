@@ -9,9 +9,11 @@ from xml.sax.saxutils import escape, quoteattr
 
 import yaml
 
-RULES = Path(__file__).resolve().parent.parent / "detections" / "sigma"
+HERE = Path(__file__).resolve().parent
+RULES = next(p for p in (HERE.parent / "detections/sigma", Path("/detections/sigma")) if p.exists())
 LEVELS = {"low": 5, "medium": 8, "high": 12, "critical": 14}
 FIRST_ID = 101000
+WAZUH_NAMES = {"Status": "ResultStatus"}      # Wazuh keeps these names for itself
 
 # Which events a Sigma log source means: (channel, event ids)
 SOURCES = {
@@ -132,7 +134,7 @@ def to_wazuh(rules):
     out = ["<!-- Compiled from detections/sigma. Do not edit: run `lab rules`. -->",
            '<group name="lab,windows,">',
            f'  <rule id="{FIRST_ID}" level="0">', "    <decoded_as>json</decoded_as>",
-           '    <field name="lab_source" type="pcre2">^windows$</field>',
+           '    <field name="soc_log">^windows$</field>',
            "    <description>Windows event from the lab.</description>", "  </rule>"]
     order = sorted(rules, key=lambda r: (-LEVELS[r.level], r.number))      # the most serious match wins
     for r in order:
@@ -146,7 +148,7 @@ def to_wazuh(rules):
                     out.append(f'    <field name="EventID" type="pcre2">^(?:{"|".join(map(str, ids))})$</field>')
                 for field, pattern, negated in tests:
                     no = ' negate="yes"' if negated else ""
-                    out.append(f'    <field name={quoteattr(field)} type="pcre2"{no}>(?is){escape(pattern)}</field>')
+                    out.append(f'    <field name={quoteattr(WAZUH_NAMES.get(field, field))} type="pcre2"{no}>(?is){escape(pattern)}</field>')
                 out.append(f"    <description>{escape(r.title)} on $(Computer)</description>")
                 out.append("    <mitre>" + "".join(f"<id>{t}</id>" for t in r.techniques) + "</mitre>")
                 out.append("  </rule>")
