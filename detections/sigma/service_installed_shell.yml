@@ -1,0 +1,29 @@
+title: Service installed that runs a command shell
+id: dd5a32ce-d018-5548-8ca0-c0c376841dbc
+status: experimental
+description: The same, from the System log.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.execution
+- attack.t1569.002
+- attack.t1543.003
+logsource:
+  product: windows
+  service: system
+detection:
+  event:
+    EventID: 7045
+  shell:
+    ImagePath|contains:
+    - COMSPEC
+    - powershell
+    - cmd.exe
+    - cmd /c
+    - \ADMIN$
+  condition: event and shell
+falsepositives:
+- None known
+level: critical
+custom:
+  wazuh_id: 101400

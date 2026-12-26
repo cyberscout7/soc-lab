@@ -1,0 +1,30 @@
+title: New service that runs a command shell
+id: 7b754ce5-7bec-52e9-a77c-ee5cd04618ac
+status: experimental
+description: PsExec-style tools create a service to run commands as SYSTEM.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.execution
+- attack.t1569.002
+- attack.t1543.003
+logsource:
+  product: windows
+  category: registry_event
+detection:
+  path:
+    TargetObject|contains: \Services\
+    TargetObject|endswith: \ImagePath
+  shell:
+    Details|contains:
+    - COMSPEC
+    - powershell
+    - cmd.exe
+    - cmd /c
+    - \ADMIN$
+  condition: path and shell
+falsepositives:
+- None known
+level: critical
+custom:
+  wazuh_id: 101380

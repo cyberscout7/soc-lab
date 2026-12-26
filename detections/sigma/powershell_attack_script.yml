@@ -1,0 +1,40 @@
+title: Attack toolkit in a PowerShell script
+id: ab172ff1-edb9-57b7-a62a-69b4043b4c09
+status: experimental
+description: The same names, or the code that switches off PowerShell logging, in a script block.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.execution
+- attack.t1059.001
+- attack.t1562.002
+logsource:
+  product: windows
+  category: ps_script
+detection:
+  name:
+    ScriptBlockText|contains:
+    - Invoke-Mimikatz
+    - 'sekurlsa::'
+    - 'lsadump::'
+    - Invoke-DcSync
+    - Invoke-NinjaCopy
+    - Invoke-PSInject
+    - Invoke-ReflectivePEInjection
+    - Invoke-SMBExec
+    - Invoke-UserImpersonation
+    - Invoke-Kerberoast
+    - Invoke-BloodHound
+    - Get-DomainUser
+    - Get-DomainSearcher
+    - Get-DomainObject
+    - Invoke-ExecuteMSBuild
+    - VirtualAlloc
+    - AmsiUtils
+    - cachedGroupPolicySettings
+  condition: name
+falsepositives:
+- Security products that ship these names
+level: high
+custom:
+  wazuh_id: 101700

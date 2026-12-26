@@ -1,0 +1,28 @@
+title: Kerberos ticket requested or injected with a tool
+id: 417d00de-7082-5f6a-b593-a7c122ac936d
+status: experimental
+description: Uses a stolen hash as if it were a password.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.credential_access
+- attack.t1558
+- attack.t1550.003
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  action:
+    CommandLine|contains:
+    - asktgt
+    - asktgs
+    - kerberoast
+    - asreproast
+    - ' /ptt'
+    - 'kerberos::'
+  condition: action
+falsepositives:
+- None known
+level: critical
+custom:
+  wazuh_id: 101640

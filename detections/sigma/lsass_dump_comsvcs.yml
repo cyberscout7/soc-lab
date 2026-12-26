@@ -1,0 +1,25 @@
+title: LSASS memory dumped with comsvcs.dll
+id: 11b7ef41-64fe-5dde-9da3-cb42bc6b71c5
+status: experimental
+description: A Windows library abused to write process memory to disk.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.credential_access
+- attack.t1003.001
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  library:
+    CommandLine|contains: comsvcs
+  dump:
+    CommandLine|contains:
+    - MiniDump
+    - '#24'
+  condition: library and dump
+falsepositives:
+- None known
+level: critical
+custom:
+  wazuh_id: 101080

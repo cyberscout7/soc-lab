@@ -1,0 +1,26 @@
+title: Control panel item run from a writable folder
+id: dc8be81c-160d-58bc-8968-ab69c700ce70
+status: experimental
+description: A .cpl file is a program. Real ones live in the Windows folder.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.defense_evasion
+- attack.t1218.002
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  cpl:
+    CommandLine|contains: .cpl
+  place:
+    CommandLine|contains:
+    - \ProgramData\
+    - \Users\
+    - \Temp\
+  condition: cpl and place
+falsepositives:
+- Driver tools
+level: high
+custom:
+  wazuh_id: 101220

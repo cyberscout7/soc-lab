@@ -1,0 +1,26 @@
+title: Shell started through WMI
+id: 24e68809-a768-5533-b5cf-7e2f777d6778
+status: experimental
+description: How commands are run on another machine without installing anything.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.execution
+- attack.t1047
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  parent:
+    ParentImage|endswith: \wmiprvse.exe
+  shell:
+    Image|endswith:
+    - \powershell.exe
+    - \pwsh.exe
+    - \cmd.exe
+  condition: parent and shell
+falsepositives:
+- Management tools
+level: high
+custom:
+  wazuh_id: 101480

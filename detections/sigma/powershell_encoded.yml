@@ -1,0 +1,30 @@
+title: Encoded PowerShell command
+id: 350f627f-3d8a-53b9-8c4e-226cbe56cbbd
+status: experimental
+description: PowerShell started with a Base64 command, a common way to hide a payload.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.execution
+- attack.t1059.001
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  shell:
+    Image|endswith:
+    - \powershell.exe
+    - \pwsh.exe
+  encoded:
+    CommandLine|contains:
+    - ' -enc '
+    - ' -encodedcommand '
+    - ' -ec '
+  managed:
+    ParentImage|endswith: \ccmexec.exe
+  condition: shell and encoded and not managed
+falsepositives:
+- Management tools that run encoded scripts
+level: high
+custom:
+  wazuh_id: 101020

@@ -1,0 +1,32 @@
+title: Code injected into another process
+id: 2f291315-5df1-5130-a3d0-1a4911e37161
+status: experimental
+description: A thread started inside a different program.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.defense_evasion
+- attack.t1055
+logsource:
+  product: windows
+  category: create_remote_thread
+detection:
+  any:
+    TargetImage|contains: \
+  system:
+    SourceImage|endswith:
+    - \csrss.exe
+    - \dwm.exe
+    - \wininit.exe
+    - \winlogon.exe
+    - \services.exe
+    - \svchost.exe
+    - \wmiprvse.exe
+    - \MsMpEng.exe
+  condition: any and not system
+falsepositives:
+- Debuggers
+- Security products
+level: high
+custom:
+  wazuh_id: 101140

@@ -1,0 +1,29 @@
+title: mshta ran a script from the command line
+id: 65afdc84-53fe-5792-98aa-afba032fdd39
+status: experimental
+description: mshta runs scripts under a trusted Microsoft name.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.defense_evasion
+- attack.t1218.005
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  mshta:
+    Image|endswith: \mshta.exe
+  script:
+    CommandLine|contains:
+    - 'javascript:'
+    - 'vbscript:'
+    - 'http:'
+    - 'https:'
+    - .sct
+    - .hta
+  condition: mshta and script
+falsepositives:
+- Old internal applications
+level: high
+custom:
+  wazuh_id: 101160

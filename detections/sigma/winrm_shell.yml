@@ -1,0 +1,21 @@
+title: Program started through PowerShell remoting
+id: f904b2e9-8e12-5504-8874-8ec5503e008a
+status: experimental
+description: Remote control over WinRM.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.lateral_movement
+- attack.t1021.006
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  parent:
+    ParentImage|endswith: \wsmprovhost.exe
+  condition: parent
+falsepositives:
+- Administrators who use remoting
+level: medium
+custom:
+  wazuh_id: 101500

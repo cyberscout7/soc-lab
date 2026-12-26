@@ -1,0 +1,24 @@
+title: Service on another machine controlled with sc
+id: bb4a9c76-a574-55cf-8452-46a3bb58e8fa
+status: experimental
+description: Used to move to another machine.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.lateral_movement
+- attack.t1021.002
+- attack.t1543.003
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  tool:
+    Image|endswith: \sc.exe
+  remote:
+    CommandLine|contains: ' \\\\'
+  condition: tool and remote
+falsepositives:
+- Administrators
+level: medium
+custom:
+  wazuh_id: 101600

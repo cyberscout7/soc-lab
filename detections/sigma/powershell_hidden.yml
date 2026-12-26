@@ -1,0 +1,33 @@
+title: PowerShell with no profile and a hidden window
+id: cac5f377-e917-54cb-b283-928e35d82fb0
+status: experimental
+description: Launch options typical of attack frameworks.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.execution
+- attack.t1059.001
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  shell:
+    Image|endswith:
+    - \powershell.exe
+    - \pwsh.exe
+  noprofile:
+    CommandLine|contains:
+    - ' -nop'
+    - ' -noprofile'
+  hidden:
+    CommandLine|contains:
+    - ' -w 1'
+    - ' -w hidden'
+    - ' -window hidden'
+    - ' -windowstyle hidden'
+  condition: shell and noprofile and hidden
+falsepositives:
+- Login scripts
+level: high
+custom:
+  wazuh_id: 101040

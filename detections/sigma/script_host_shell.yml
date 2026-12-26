@@ -1,0 +1,29 @@
+title: Script file started a shell
+id: fbb1e322-0c98-5001-b16f-cce9033915b6
+status: experimental
+description: A .vbs or .js file from an email often starts an attack this way.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.execution
+- attack.t1059.005
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  parent:
+    ParentImage|endswith:
+    - \wscript.exe
+    - \cscript.exe
+    - \mshta.exe
+  shell:
+    Image|endswith:
+    - \powershell.exe
+    - \pwsh.exe
+    - \cmd.exe
+  condition: parent and shell
+falsepositives:
+- Old login scripts
+level: high
+custom:
+  wazuh_id: 101520

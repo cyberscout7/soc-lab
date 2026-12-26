@@ -1,0 +1,30 @@
+title: Event log cleared or redirected with wevtutil
+id: 06eab637-1921-59b1-b5f0-71d81b7a3e73
+status: experimental
+description: Destroys the evidence or sends it elsewhere.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.defense_evasion
+- attack.t1070.001
+- attack.t1562.002
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  tool:
+    Image|endswith: \wevtutil.exe
+  change:
+    CommandLine|contains:
+    - ' cl '
+    - ' clear-log '
+    - /logfilename
+    - /lfn
+    - /e:false
+    - /enabled:false
+  condition: tool and change
+falsepositives:
+- Administrators
+level: high
+custom:
+  wazuh_id: 101340

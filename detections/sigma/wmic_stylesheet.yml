@@ -1,0 +1,25 @@
+title: wmic loaded a remote stylesheet
+id: a94413ee-67e9-5b3f-95e7-444b2274ea79
+status: experimental
+description: A stylesheet can hold a script, which wmic runs.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.defense_evasion
+- attack.t1220
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  tool:
+    Image|endswith: \wmic.exe
+  format:
+    CommandLine|contains|all:
+    - 'format:'
+    - http
+  condition: tool and format
+falsepositives:
+- None known
+level: high
+custom:
+  wazuh_id: 101260

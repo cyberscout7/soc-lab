@@ -1,0 +1,31 @@
+title: WMI event subscription runs a program
+id: f25fcf9b-437c-5e6f-8df2-29d64521d467
+status: experimental
+description: Starts a program when something happens, with no file or autostart entry to find.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.persistence
+- attack.t1546.003
+logsource:
+  product: windows
+  category: wmi_event
+detection:
+  consumer:
+    EventID: 20
+    Destination|contains:
+    - powershell
+    - cmd
+    - wscript
+    - cscript
+    - mshta
+    - rundll32
+    - http
+    - .exe
+    - CreateObject
+  condition: consumer
+falsepositives:
+- Management agents
+level: high
+custom:
+  wazuh_id: 101420

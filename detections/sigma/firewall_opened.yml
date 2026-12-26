@@ -1,0 +1,26 @@
+title: Firewall rule added from the command line
+id: 4266077c-ebb2-5b46-866c-145d2eafcb6e
+status: experimental
+description: Opens a port so that an attacker can connect.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.defense_evasion
+- attack.t1562.004
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  tool:
+    Image|endswith: \netsh.exe
+  add:
+    CommandLine|contains|all:
+    - firewall
+    - add
+    - allow
+  condition: tool and add
+falsepositives:
+- Software installers
+level: medium
+custom:
+  wazuh_id: 101280

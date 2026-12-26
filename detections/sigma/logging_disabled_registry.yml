@@ -1,0 +1,27 @@
+title: Windows event logging switched off in the registry
+id: d5f538b8-e185-5b32-9e42-bd9580f83758
+status: experimental
+description: Stops the evidence from being written.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.defense_evasion
+- attack.t1562.002
+logsource:
+  product: windows
+  category: registry_event
+detection:
+  service:
+    TargetObject|endswith: \Services\EventLog\Start
+    Details|contains: '0x00000004'
+  minint:
+    TargetObject|contains: \Control\MiniNt
+  cmdline:
+    TargetObject|endswith: \ProcessCreationIncludeCmdLine_Enabled
+    Details|contains: '0x00000000'
+  condition: service or minint or cmdline
+falsepositives:
+- None known
+level: high
+custom:
+  wazuh_id: 101300

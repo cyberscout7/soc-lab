@@ -1,0 +1,43 @@
+title: Program read the memory of LSASS
+id: 6cf68bc8-fa00-5d60-b021-9674aa5e2893
+status: experimental
+description: LSASS holds passwords and hashes. Reading it is how Mimikatz steals credentials.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.credential_access
+- attack.t1003.001
+logsource:
+  product: windows
+  category: process_access
+detection:
+  target:
+    TargetImage|endswith: \lsass.exe
+  rights:
+    GrantedAccess:
+    - '0x1fffff'
+    - '0x1010'
+    - '0x1038'
+    - '0x1438'
+    - '0x143a'
+    - '0x40'
+    - '0x1f0fff'
+    - '0x1f1fff'
+    - '0x1f3fff'
+  system:
+    SourceImage|endswith:
+    - \csrss.exe
+    - \wininit.exe
+    - \MsMpEng.exe
+    - \wmiprvse.exe
+    - \CollectGuestLogs.exe
+    - \services.exe
+    - \svchost.exe
+    - \msiexec.exe
+  condition: target and rights and not system
+falsepositives:
+- Security products
+- Azure guest agent
+level: high
+custom:
+  wazuh_id: 101060

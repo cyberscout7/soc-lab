@@ -1,0 +1,35 @@
+title: Program written to an administrative share
+id: d1b408fc-0c47-5e00-b8ce-246b563d46ae
+status: experimental
+description: Tools copy a program to C$ or ADMIN$ before running it on that machine.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.lateral_movement
+- attack.t1021.002
+- attack.t1570
+logsource:
+  product: windows
+  service: security
+detection:
+  event:
+    EventID: 5145
+  share:
+    ShareName|endswith:
+    - \C$
+    - \ADMIN$
+  file:
+    RelativeTargetName|endswith:
+    - .exe
+    - .dll
+    - .sys
+    - .ps1
+    - .bat
+  write:
+    AccessList|contains: '%%4417'
+  condition: event and share and file and write
+falsepositives:
+- Software deployment
+level: high
+custom:
+  wazuh_id: 101720

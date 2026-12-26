@@ -1,0 +1,23 @@
+title: Register-CimProvider loaded a library
+id: dd857d80-5cab-58e2-a356-38c68f9c746e
+status: experimental
+description: Runs code from a library under a trusted Microsoft name.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.defense_evasion
+- attack.t1218
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  tool:
+    Image|endswith: \register-cimprovider.exe
+  path:
+    CommandLine|contains: -path
+  condition: tool and path
+falsepositives:
+- Software installers
+level: high
+custom:
+  wazuh_id: 101240

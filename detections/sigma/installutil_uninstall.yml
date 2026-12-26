@@ -1,0 +1,26 @@
+title: InstallUtil ran code from a file
+id: 378096c7-1a9d-578f-986e-667a874cd972
+status: experimental
+description: The uninstall switch runs code while logging is off.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.defense_evasion
+- attack.t1218.004
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  tool:
+    Image|endswith: \installutil.exe
+  options:
+    CommandLine|contains:
+    - '/logfile= '
+    - '/u '
+    - /uninstall
+  condition: tool and options
+falsepositives:
+- Developers removing a service
+level: high
+custom:
+  wazuh_id: 101200

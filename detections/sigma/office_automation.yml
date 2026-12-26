@@ -1,0 +1,28 @@
+title: Office started through DCOM
+id: e3b7034b-c7cc-5fe4-ae10-3c69cc5d0e4c
+status: experimental
+description: Excel or Word started with no user can run a macro sent from another machine.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.lateral_movement
+- attack.t1021.003
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  app:
+    Image|endswith:
+    - \excel.exe
+    - \winword.exe
+    - \powerpnt.exe
+  how:
+    CommandLine|contains: /automation
+  parent:
+    ParentImage|endswith: \svchost.exe
+  condition: app and how and parent
+falsepositives:
+- Reporting software
+level: medium
+custom:
+  wazuh_id: 101620

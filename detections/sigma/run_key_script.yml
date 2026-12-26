@@ -1,0 +1,34 @@
+title: Autostart entry that runs a script
+id: 85b06226-7b1b-57eb-8418-e748d9e4d906
+status: experimental
+description: Runs at every login.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.persistence
+- attack.t1547.001
+logsource:
+  product: windows
+  category: registry_event
+detection:
+  key:
+    TargetObject|contains: \CurrentVersion\Run
+  script:
+    Details|contains:
+    - powershell
+    - wscript
+    - cscript
+    - mshta
+    - rundll32
+    - cmd.exe
+    - \Temp\
+    - .vbs
+    - .js
+  cleanup:
+    Details|contains: /c rmdir
+  condition: key and script and not cleanup
+falsepositives:
+- Some hardware tools
+level: high
+custom:
+  wazuh_id: 101440

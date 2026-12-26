@@ -1,0 +1,37 @@
+title: Attack toolkit used in PowerShell
+id: da184a28-28ff-5fd7-b090-ca2e41349ea2
+status: experimental
+description: Function names from PowerSploit, PowerView and Empire in the module log.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.execution
+- attack.t1059.001
+logsource:
+  product: windows
+  category: ps_module
+detection:
+  name:
+    Payload|contains:
+    - Invoke-Mimikatz
+    - 'sekurlsa::'
+    - 'lsadump::'
+    - Invoke-DcSync
+    - Invoke-NinjaCopy
+    - Invoke-PSInject
+    - Invoke-ReflectivePEInjection
+    - Invoke-SMBExec
+    - Invoke-UserImpersonation
+    - Invoke-Kerberoast
+    - Invoke-BloodHound
+    - Get-DomainUser
+    - Get-DomainSearcher
+    - Get-DomainObject
+    - Invoke-ExecuteMSBuild
+    - VirtualAlloc
+  condition: name
+falsepositives:
+- Security testing
+level: high
+custom:
+  wazuh_id: 101680

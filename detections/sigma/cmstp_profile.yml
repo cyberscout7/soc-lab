@@ -1,0 +1,25 @@
+title: cmstp installed a connection profile silently
+id: dc50792d-143f-5cba-8bf6-d87ab50d3796
+status: experimental
+description: Used to run code and to bypass User Account Control.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.defense_evasion
+- attack.t1218.003
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  tool:
+    Image|endswith: \cmstp.exe
+  silent:
+    CommandLine|contains:
+    - /s
+    - /au
+  condition: tool and silent
+falsepositives:
+- VPN profile installers
+level: high
+custom:
+  wazuh_id: 101180

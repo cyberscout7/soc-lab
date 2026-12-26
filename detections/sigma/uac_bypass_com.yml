@@ -1,0 +1,26 @@
+title: Shell started by an elevated COM object
+id: 5c9a08c3-3f19-50db-96c9-dad94563dbe4
+status: experimental
+description: A way around the User Account Control prompt.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.privilege_escalation
+- attack.t1548.002
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  parent:
+    ParentImage|endswith: \dllhost.exe
+  shell:
+    Image|endswith:
+    - \powershell.exe
+    - \pwsh.exe
+    - \cmd.exe
+  condition: parent and shell
+falsepositives:
+- None known
+level: high
+custom:
+  wazuh_id: 101560

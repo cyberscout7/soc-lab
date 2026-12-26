@@ -1,0 +1,33 @@
+title: Scheduled task created to run a shell or script
+id: 849d50ef-de45-5794-90ce-5526461e4fe5
+status: experimental
+description: Keeps access, or runs a program on another machine.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.persistence
+- attack.t1053.005
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  tool:
+    Image|endswith: \schtasks.exe
+  create:
+    CommandLine|contains: /create
+  action:
+    CommandLine|contains:
+    - powershell
+    - cmd
+    - wscript
+    - cscript
+    - mshta
+    - rundll32
+  file:
+    CommandLine|contains: /xml
+  condition: tool and create and action and not file
+falsepositives:
+- Administrators
+level: high
+custom:
+  wazuh_id: 101460

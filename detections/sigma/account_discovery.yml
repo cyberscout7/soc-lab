@@ -1,0 +1,28 @@
+title: Accounts or administrators listed with net
+id: aa5fcbfc-b20e-5c35-92c2-0bdc2f449f1a
+status: experimental
+description: A first step after getting in. Low severity alone.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.discovery
+- attack.t1087.001
+- attack.t1087.002
+- attack.t1069.001
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  tool:
+    Image|endswith: \net.exe
+  what:
+    CommandLine|contains:
+    - ' user'
+    - ' localgroup'
+    - ' group'
+  condition: tool and what
+falsepositives:
+- Administrators and support scripts
+level: low
+custom:
+  wazuh_id: 101580

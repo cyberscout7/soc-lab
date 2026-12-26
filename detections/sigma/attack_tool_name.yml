@@ -1,0 +1,31 @@
+title: Known attack tool on the command line
+id: 4df4228a-fe06-5299-a81d-1f2342813e67
+status: experimental
+description: Attackers often do not rename their tools.
+author: cyberscout7
+date: '2026-12-26'
+tags:
+- attack.execution
+- attack.t1588.002
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  name:
+    CommandLine|contains:
+    - mimikatz
+    - sekurlsa
+    - lsadump
+    - rubeus
+    - dumpert
+    - purplesharp
+    - sharphound
+    - bloodhound
+    - seatbelt
+    - cobaltstrike
+  condition: name
+falsepositives:
+- Security testing
+level: high
+custom:
+  wazuh_id: 101660
