@@ -5,7 +5,7 @@ description: A certificate tool abused to fetch or unpack a payload.
 author: cyberscout7
 date: '2026-12-26'
 tags:
-- attack.command_and_control
+- attack.command-and-control
 - attack.t1105
 - attack.t1140
 logsource:

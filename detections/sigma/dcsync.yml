@@ -5,7 +5,7 @@ description: Only domain controllers replicate the directory. A user doing it is
 author: cyberscout7
 date: '2026-12-26'
 tags:
-- attack.credential_access
+- attack.credential-access
 - attack.t1003.006
 logsource:
   product: windows

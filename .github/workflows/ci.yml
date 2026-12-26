@@ -12,7 +12,10 @@ jobs:
         with: {python-version: "3.13"}
       - run: pip install -q sigma-cli==4.2.0 pysigma-backend-splunk==3.3.0 pysigma-pipeline-sysmon==3.1.0
       - name: Rules follow the Sigma standard
-        run: sigma check --fail-on-error --fail-on-issues detections/sigma
+        run: |
+          # ATT&CK 18: later versions renumber techniques, and Wazuh and the recordings use the older numbers
+          python -c "from sigma.data import mitre_attack as m; m.set_url('https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-18.1.json'); print('ATT&CK', m.mitre_attack_version)"
+          sigma check --fail-on-error --fail-on-issues detections/sigma
       - name: Splunk searches, figures and tables are up to date
         run: |
           sh detections/splunk/build.sh

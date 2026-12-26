@@ -32,6 +32,9 @@ scores 44 of 61 (seen by then).
 - Many recordings come from the same few test machines, so the held-out half is less different from the tuning half than a real company would be.
 - The recordings date from 2019 to 2023, and clean machines are quieter than used ones: expect more false alerts in real life.
 
+- Technique numbers follow ATT&CK v18. Later versions split Defense Evasion into Stealth and Defense Impairment and renumbered some techniques
+  (T1562.002 became T1685.001). Wazuh 4.14 and the recordings use the older numbers.
+
 ## Repeat it
 
 ```bash

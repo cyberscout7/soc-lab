@@ -8,7 +8,7 @@ practice in alert triage, web attack and disk forensics.**
 
 | 63 rules | 58 ATT&CK techniques | 61% → 89% | 929 of 929 | 7 |
 |:---:|:---:|:---:|:---:|:---:|
-| in Sigma, compiled to Wazuh and Splunk | covered by at least one rule | of the same 66 attacks caught, before and after studying the misses | test events judged by Wazuh as the benchmark predicted | false alerts in 1.7 million events of a normal Windows 11 machine |
+| in Sigma, compiled to Wazuh and Splunk | covered by at least one rule (ATT&CK v18) | of the same 66 attacks caught, before and after studying the misses | test events judged by Wazuh as the benchmark predicted | false alerts in 1.7 million events of a normal Windows 11 machine |
 
 On a new dataset by another author the rules caught **34%**, and on Active Directory servers they raised 85 false alerts, 72 from one rule. Those numbers
 are here on purpose: [how it was measured, and what it means](results/README.md).
@@ -44,6 +44,8 @@ flowchart LR
     E --> F[CI checks it in<br/>the real SIEM]
     F --> G[Measure on<br/>unseen attacks]
     G -- misses --> A
+    G ~~~ Z[" "]
+    style Z fill:none,stroke:none
 ```
 
 ## How an alert is worked
@@ -57,6 +59,8 @@ flowchart LR
     D -- yes --> F{Attacker got in?}
     F -- no --> G[Medium: ticket,<br/>same shift]
     F -- yes --> H[High or critical: ticket,<br/>L2 within 15 to 30 minutes]
+    G ~~~ Z[" "]
+    style Z fill:none,stroke:none
 ```
 
 ## Stations

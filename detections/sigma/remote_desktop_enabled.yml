@@ -5,7 +5,7 @@ description: Gives the attacker a screen.
 author: cyberscout7
 date: '2026-12-26'
 tags:
-- attack.lateral_movement
+- attack.lateral-movement
 - attack.t1021.001
 - attack.t1112
 logsource:
@@ -15,7 +15,7 @@ detection:
   key:
     TargetObject|endswith: \Terminal Server\fDenyTSConnections
     Details:
-    - '0'
+    - 0
     - DWORD (0x00000000)
   condition: key
 falsepositives:

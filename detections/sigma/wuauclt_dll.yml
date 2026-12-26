@@ -5,7 +5,7 @@ description: Runs code under a trusted Microsoft name.
 author: cyberscout7
 date: '2026-12-26'
 tags:
-- attack.defense_evasion
+- attack.defense-evasion
 - attack.t1218
 logsource:
   product: windows

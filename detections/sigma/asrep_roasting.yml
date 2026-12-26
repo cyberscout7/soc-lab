@@ -5,7 +5,7 @@ description: An account set this way can have its password cracked offline.
 author: cyberscout7
 date: '2026-12-26'
 tags:
-- attack.credential_access
+- attack.credential-access
 - attack.t1558.004
 logsource:
   product: windows
@@ -13,7 +13,7 @@ logsource:
 detection:
   event:
     EventID: 4768
-    PreAuthType: '0'
+    PreAuthType: 0
   ok:
     Status: '0x0'
   condition: event and ok

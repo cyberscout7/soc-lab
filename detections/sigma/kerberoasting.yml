@@ -5,7 +5,7 @@ description: Such a ticket can be cracked offline to get the service password.
 author: cyberscout7
 date: '2026-12-26'
 tags:
-- attack.credential_access
+- attack.credential-access
 - attack.t1558.003
 logsource:
   product: windows

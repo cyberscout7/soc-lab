@@ -5,7 +5,7 @@ description: A thread started inside a different program.
 author: cyberscout7
 date: '2026-12-26'
 tags:
-- attack.defense_evasion
+- attack.defense-evasion
 - attack.t1055
 logsource:
   product: windows

@@ -5,7 +5,7 @@ description: Makes Windows keep plain passwords, or accept the old NTLM scheme.
 author: cyberscout7
 date: '2026-12-26'
 tags:
-- attack.defense_evasion
+- attack.defense-evasion
 - attack.t1112
 logsource:
   product: windows
@@ -14,14 +14,14 @@ detection:
   wdigest:
     TargetObject|endswith: \WDigest\UseLogonCredential
     Details:
-    - '1'
+    - 1
     - DWORD (0x00000001)
   ntlm:
     TargetObject|endswith: \Lsa\LMCompatibilityLevel
     Details:
-    - '0'
-    - '1'
-    - '2'
+    - 0
+    - 1
+    - 2
     - DWORD (0x00000000)
     - DWORD (0x00000001)
     - DWORD (0x00000002)

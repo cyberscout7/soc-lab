@@ -5,7 +5,7 @@ description: Tools copy a program to C$ or ADMIN$ before running it on that mach
 author: cyberscout7
 date: '2026-12-26'
 tags:
-- attack.lateral_movement
+- attack.lateral-movement
 - attack.t1021.002
 - attack.t1570
 logsource:

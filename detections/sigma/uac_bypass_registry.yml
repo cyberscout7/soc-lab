@@ -5,7 +5,7 @@ description: Tricks a trusted program into starting the attacker's.
 author: cyberscout7
 date: '2026-12-26'
 tags:
-- attack.privilege_escalation
+- attack.privilege-escalation
 - attack.t1548.002
 logsource:
   product: windows

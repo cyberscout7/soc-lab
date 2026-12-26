@@ -5,7 +5,7 @@ description: Used to move to another machine.
 author: cyberscout7
 date: '2026-12-26'
 tags:
-- attack.lateral_movement
+- attack.lateral-movement
 - attack.t1021.002
 - attack.t1543.003
 logsource:

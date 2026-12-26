@@ -5,7 +5,7 @@ description: Excel or Word started with no user can run a macro sent from anothe
 author: cyberscout7
 date: '2026-12-26'
 tags:
-- attack.lateral_movement
+- attack.lateral-movement
 - attack.t1021.003
 logsource:
   product: windows

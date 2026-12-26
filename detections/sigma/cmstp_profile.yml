@@ -5,7 +5,7 @@ description: Used to run code and to bypass User Account Control.
 author: cyberscout7
 date: '2026-12-26'
 tags:
-- attack.defense_evasion
+- attack.defense-evasion
 - attack.t1218.003
 logsource:
   product: windows

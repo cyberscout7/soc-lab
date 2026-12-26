@@ -5,7 +5,7 @@ description: How PsExec-style tools start. Low severity alone.
 author: cyberscout7
 date: '2026-12-26'
 tags:
-- attack.lateral_movement
+- attack.lateral-movement
 - attack.t1021.002
 - attack.t1569.002
 logsource:

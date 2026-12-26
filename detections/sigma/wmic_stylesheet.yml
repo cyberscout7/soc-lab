@@ -5,7 +5,7 @@ description: A stylesheet can hold a script, which wmic runs.
 author: cyberscout7
 date: '2026-12-26'
 tags:
-- attack.defense_evasion
+- attack.defense-evasion
 - attack.t1220
 logsource:
   product: windows
